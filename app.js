@@ -362,8 +362,10 @@ function render(d) {
     if (!rows.length) return;
     html += '<div class="card"><h3>' + esc(t(label)) + '</h3><ul class="rows">' + rows.map((c) => {
       const txt = checkText(c.c, LANG);
+      /* a passing row must not keep a problem-shaped label: txt[3] is the pass title when one exists */
+      const rowTitle = (c.s === 'pass' || c.s === 'info') && txt[3] ? txt[3] : txt[0];
       const unit = c.n != null && UNITS[LANG][c.c] ? '<span class="badge" style="margin-inline-start:8px">' + fmtNum(c.n) + ' ' + esc(UNITS[LANG][c.c]) + '</span>' : '';
-      return '<li class="row"><span class="dot ' + c.s + '"></span><div class="row-body"><p class="row-title">' + esc(txt[0]) + unit + '</p>' +
+      return '<li class="row"><span class="dot ' + c.s + '"></span><div class="row-body"><p class="row-title">' + esc(rowTitle) + unit + '</p>' +
         '<p class="row-why">' + esc(txt[1]) + '</p>' +
         (txt[2] && c.s !== 'pass' && c.s !== 'info' ? '<p class="row-fix">' + esc(txt[2]) + '</p>' : '') + '</div></li>';
     }).join('') + '</ul></div>';
