@@ -12,8 +12,9 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://beescan.vercel.app/">
 <meta property="og:image" content="https://beescan.vercel.app/icons/og.png">
-<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="app.css">
@@ -23,12 +24,7 @@
 
 <header class="topbar">
   <a class="brand" href="./" aria-label="BeeScan">
-    <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
-      <path d="M6 30a14 14 0 1 1 28 0" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" opacity=".28"/>
-      <path d="M6 30a14 14 0 0 1 9.2-13.2" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
-      <circle cx="20" cy="30" r="2.6" fill="currentColor"/>
-      <path d="M20 30 26.5 19.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-    </svg>
+    <img class="brand-mark" src="icons/mark-64.png" width="30" height="30" alt="" decoding="async">
     <span>Bee<span class="brand-accent">Scan</span></span>
   </a>
   <div class="topbar-actions">
@@ -55,8 +51,8 @@
     </form>
     <div class="sample-row">
       <span data-i18n="sampleLabel">Try one:</span>
-      <button class="chip" data-sample="dQw4w9WgXcQ">Rick Astley — Never Gonna Give You Up</button>
-      <button class="chip" data-sample="jNQXAC9IVRw">Me at the zoo</button>
+      <button class="chip" data-sample="m4sSThxGQL4" data-i18n="sample1">A tech review</button>
+      <button class="chip" data-sample="Ph5b40m7nO4" data-i18n="sample2">A cooking video</button>
     </div>
 
     <p class="honesty" data-i18n="honesty">Watch time, retention and revenue are private to the channel owner. We never guess them — anything only you can see, we say so.</p>
