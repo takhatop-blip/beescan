@@ -147,7 +147,14 @@ const t = (k, v) => {
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtNum = (n) => {
   n = Number(n) || 0;
-  if (LANG === 'ar') return n.toLocaleString('ar-EG');
+  /* Arabic counts are abbreviated too: a full ٢١٬٥٠٠٬٠٠٠ gets clipped in a badge on a phone */
+  if (LANG === 'ar') {
+    const f = (x, u) => (Math.round(x * 10) / 10).toLocaleString('ar-EG') + ' ' + u;
+    if (n >= 1e9) return f(n / 1e9, 'مليار');
+    if (n >= 1e6) return f(n / 1e6, 'مليون');
+    if (n >= 1e4) return f(n / 1e3, 'ألف');
+    return n.toLocaleString('ar-EG');
+  }
   if (n >= 1e9) return (n / 1e9).toFixed(1).replace(/\.0$/, '') + 'B';
   if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
   if (n >= 1e4) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K';
