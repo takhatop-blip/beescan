@@ -2,8 +2,13 @@
 const API = '/api/analyze';
 const KEY = window.BEESCAN_KEY || '';
 const TTL = 6 * 3600 * 1000;
-function cacheGet(id){ try { var r = JSON.parse(localStorage.getItem('bs:' + id) || 'null'); if (r && Date.now() - r.t < TTL) return r.d; } catch (e) {} return null; }
-function cacheSet(id, d){ try { localStorage.setItem('bs:' + id, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {} }
+/* Bump CACHE_V whenever a verdict code or its copy changes: a cached result carries the codes
+   the old build produced, so without this two videos with the same tag count can show opposite
+   verdicts on the same row. */
+const CACHE_V = 'bs3:';
+function cacheGet(id){ try { var r = JSON.parse(localStorage.getItem(CACHE_V + id) || 'null'); if (r && r.v === CACHE_V && Date.now() - r.t < TTL) return r.d; } catch (e) {} return null; }
+function cacheSet(id, d){ try { localStorage.setItem(CACHE_V + id, JSON.stringify({ v: CACHE_V, t: Date.now(), d: d })); } catch (e) {} }
+try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('bs') === 0 && k.indexOf(CACHE_V) !== 0) localStorage.removeItem(k); }); } catch (e) {}
 
 /* analytics: one helper, three events, no personal data */
 function track(name, params){
@@ -155,8 +160,8 @@ const fmtDur = (s) => {
   return h ? h + ':' + two(m) + ':' + two(sec) : m + ':' + two(sec);
 };
 const UNITS = {
-  en: { title_len: 'characters', desc_len: 'characters', tags_count: 'tags', ch_subs: 'subscribers', ch_views: 'views', ch_cadence: 'per week', ch_uploads90: 'in 90 days', desc_hashtags: 'hashtags' },
-  ar: { title_len: 'حرف', desc_len: 'حرف', tags_count: 'كلمة', ch_subs: 'مشترك', ch_views: 'مشاهدة', ch_cadence: 'في الأسبوع', ch_uploads90: 'في ٩٠ يوم', desc_hashtags: 'هاشتاج' }
+  en: { title_len: 'characters', desc_len: 'characters', tags_ok: 'tags', tags_thin: 'tags', tags_many: 'tags', ch_subs: 'subscribers', ch_views: 'views', ch_cadence: 'per week', ch_uploads90: 'in 90 days', desc_hashtags: 'hashtags' },
+  ar: { title_len: 'حرف', desc_len: 'حرف', tags_ok: 'كلمة', tags_thin: 'كلمة', tags_many: 'كلمة', ch_subs: 'مشترك', ch_views: 'مشاهدة', ch_cadence: 'في الأسبوع', ch_uploads90: 'في ٩٠ يوم', desc_hashtags: 'هاشتاج' }
 };
 function checkText(code, lang) {
   const bank = CHECK_COPY[lang] || CHECK_COPY.en;
