@@ -13,8 +13,7 @@ gtag('js', new Date());
    page_location is set inside the config call, because the automatic page_view reads it there. */
 var BS_PAGE = location.origin + location.pathname;
 var BS_REF = (document.referrer || '').split('?')[0].split('#')[0];
-gtag('config', 'G-3931V269LB', { send_page_view: false, page_location: BS_PAGE, page_referrer: BS_REF });
-/* no page_view is sent at all: the three events carry what we measure, and nothing carries the ?v= id */
+gtag('config', 'G-3931V269LB', { page_location: BS_PAGE, page_referrer: BS_REF });
 </script>
 </head><body>
 <header class="topbar"><a class="brand" href="./"><img class="brand-mark" src="icons/mark-64.png" width="30" height="30" alt=""><span>Bee<span class="brand-accent">Scan</span></span></a></header>
