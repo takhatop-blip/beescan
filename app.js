@@ -420,7 +420,7 @@ async function runFile(file) {
   $$('.chip').forEach(function(b){ b.addEventListener('click', function(){ var u='https://www.youtube.com/watch?v='+b.dataset.sample; $('#url').value=u; analyze(u); }); });
   $$('.lang-btn').forEach(function(b){ b.addEventListener('click', function(){ applyLang(b.dataset.lang); }); });
   applyLang(LANG);
-  var q=new URLSearchParams(location.search).get('v');
+  var q=window.BS_SHARED_V || new URLSearchParams(location.search).get('v');
   if(q){ $('#url').value=q; analyze(q, { share: true }); }
   if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
   var deferred=null, ib=$('#installBtn');
