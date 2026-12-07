@@ -89,7 +89,7 @@ body[dir=rtl] h1{font-family:var(--sans);font-weight:700;font-size:clamp(32px,5.
 body[dir=rtl] .verdict-body h2{font-family:var(--sans);font-weight:700}
 .verdict-sub{margin:0 0 16px;color:var(--muted);font-size:15.5px}
 .badges{display:flex;flex-wrap:wrap;gap:8px}
-.badge{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted)}
+.badge{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted);max-width:100%;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
 .badge.risk{color:#FFB4AC;border-color:rgba(255,106,92,.45);background:rgba(255,106,92,.10)}
 .badge.ok{color:#8FEFCB;border-color:rgba(53,214,160,.4);background:rgba(53,214,160,.09)}
 .badge.warn{color:#FFD79A;border-color:rgba(242,179,61,.4);background:rgba(242,179,61,.09)}
