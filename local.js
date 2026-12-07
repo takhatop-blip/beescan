@@ -167,14 +167,28 @@
     });
   }
 
+  function headerSampleRate(ab) {
+    try {
+      var v = new DataView(ab);
+      var tag = String.fromCharCode(v.getUint8(0), v.getUint8(1), v.getUint8(2), v.getUint8(3));
+      if (tag === 'RIFF') {
+        var fmt = String.fromCharCode(v.getUint8(8), v.getUint8(9), v.getUint8(10), v.getUint8(11));
+        if (fmt === 'WAVE') return v.getUint32(24, true) || 0;
+      }
+    } catch (e) {}
+    return 0;
+  }
+
   function decodeAudio(file) {
     return file.arrayBuffer().then(function (ab) {
+      var declared = headerSampleRate(ab);
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return null;
       var ctx = new Ctx();
       return new Promise(function (resolve) {
-        var p = ctx.decodeAudioData(ab, function (b) { ctx.close(); resolve(b); }, function () { ctx.close(); resolve(null); });
-        if (p && p.then) p.then(function (b) { resolve(b); }, function () { resolve(null); });
+        var finish = function (b) { if (b) b.declaredRate = declared; ctx.close(); resolve(b); };
+        var p = ctx.decodeAudioData(ab, finish, function () { ctx.close(); resolve(null); });
+        if (p && p.then) p.then(finish, function () { ctx.close(); resolve(null); });
       });
     }).catch(function () { return null; });
   }
@@ -202,8 +216,11 @@
       if (buf) {
         var fs = buf.sampleRate, chans = windowSamples(buf, fs, 20);
         var pk = peak(chans), cl = clipped(chans), si = silenceEdges(chans, fs);
+        var total = 0;
+        for (var q = 0; q < buf.numberOfChannels; q++) total += buf.length;
         out.audio = {
-          sampleRate: fs, channels: buf.numberOfChannels,
+          sampleRate: buf.declaredRate || fs, decodedRate: fs, rateKnown: !!buf.declaredRate,
+          channels: buf.numberOfChannels, totalSamples: total,
           loudness: round(loudness(chans, fs), 1), peak: round(db(pk.truePeak), 1),
           samplePeak: round(db(pk.sample), 1), clipped: cl.samples, clipRuns: cl.runs,
           silenceStart: si.start, silenceEnd: si.end,
@@ -230,7 +247,8 @@
     add('channels', a.channels >= 2 ? 'pass' : 'warn', a.channels);
     add('loud', a.loudness >= -16 && a.loudness <= -12 ? 'pass' : a.loudness > -12 && a.loudness <= -9 ? 'warn' : a.loudness < -20 ? 'warn' : 'warn', a.loudness + ' LUFS');
     add('peak', a.peak <= -1 ? 'pass' : a.peak <= -0.1 ? 'warn' : 'risk', a.peak + ' dB');
-    add('clip', a.clipped === 0 ? 'pass' : a.clipRuns > 0 ? 'risk' : 'warn', a.clipped);
+    var ratio = a.totalSamples ? a.clipped / a.totalSamples : 0;
+    add('clip', a.clipped === 0 ? 'pass' : ratio > 0.001 || a.clipRuns > 0 ? 'risk' : 'warn', a.clipped);
     var sil = Math.max(a.silenceStart, a.silenceEnd);
     add('silence', sil <= 1.5 ? 'pass' : sil <= 3 ? 'warn' : 'fix', sil + ' s');
     return c;
