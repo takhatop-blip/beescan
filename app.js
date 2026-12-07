@@ -5,6 +5,11 @@ const TTL = 6 * 3600 * 1000;
 function cacheGet(id){ try { var r = JSON.parse(localStorage.getItem('bs:' + id) || 'null'); if (r && Date.now() - r.t < TTL) return r.d; } catch (e) {} return null; }
 function cacheSet(id, d){ try { localStorage.setItem('bs:' + id, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {} }
 
+/* analytics: one helper, three events, no personal data */
+function track(name, params){
+  try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+}
+
 const I18N = {
 en: {
   eyebrow:'Free · Bilingual · No account needed',
@@ -184,7 +189,7 @@ function applyLang(lang) {
 const STATE = { data: null, error: null, busy: false };
 
 /* ---------- analyze ---------- */
-async function analyze(raw) {
+async function analyze(raw, opts) {
   const q = (raw || '').trim();
   if (!q) return;
   STATE.busy = true; STATE.data = null; STATE.error = null;
@@ -207,7 +212,14 @@ async function analyze(raw) {
       j = await r.json();
     }
     if (!j.ok) { STATE.error = j.error || 'server'; showError(STATE.error); }
-    else { STATE.data = j; render(j); wireShare(j); }
+    else {
+      STATE.data = j; render(j); wireShare(j);
+      track(opts && opts.share ? 'share_open' : 'analyze_link', {
+        lang: LANG,
+        score: (j.score && j.score.total) || 0,
+        from_cache: !!j.cached
+      });
+    }
   } catch (e) {
     STATE.error = 'net'; showError('net');
   } finally {
@@ -367,6 +379,7 @@ async function runFile(file) {
     return;
   }
   $('#result').innerHTML = window.BeeScanLocal.renderLocal(o, LANG);
+  track('analyze_file', { lang: LANG, kind: o.kind || 'file' });
 }
 (function wireFile(){
   const fz = $('#filezone'), fi = $('#fileInput'), fb = $('#fileBtn');
@@ -384,7 +397,7 @@ async function runFile(file) {
   $$('.lang-btn').forEach(function(b){ b.addEventListener('click', function(){ applyLang(b.dataset.lang); }); });
   applyLang(LANG);
   var q=new URLSearchParams(location.search).get('v');
-  if(q){ $('#url').value=q; analyze(q); }
+  if(q){ $('#url').value=q; analyze(q, { share: true }); }
   if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
   var deferred=null, ib=$('#installBtn');
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred=e; ib.hidden=false; ib.onclick=function(){ if(deferred){ deferred.prompt(); } }; });
