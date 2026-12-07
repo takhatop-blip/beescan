@@ -254,6 +254,12 @@
     return c;
   }
 
+  function labelFor(x, L, o) {
+    if (x.c === 'loud') return (o.audio && o.audio.loudness > -12) ? L.tooLoud : L.tooQuiet;
+    if (x.c === 'channels') return L.channels1;
+    return L[LABEL[x.c]] || x.c;
+  }
+
   var LABEL = {
     res: 'lowRes', aspect: 'oddAspect', fps: 'lowFps', audio: 'noAudio', rate: 'lowRate', channels: 'channels1',
     loud: 'tooQuiet', peak: 'peakHigh', clip: 'clipBad', silence: 'silence'
@@ -284,7 +290,7 @@
     html += '<div class="localverdict ' + (head[0] === 'verdictOk' ? 'ok' : 'fix') + '"><b>' + esc(L[head[0]]) + '</b><span>' + esc(L[head[1]]) + '</span></div>';
     if (issues.length) {
       html += '<h3 class="localt">' + esc(L.fixList) + '</h3><ul class="localfixes">' + issues.map(function (x) {
-        var label = L[LABEL[x.c]] || x.c;
+        var label = labelFor(x, L, o);
         return '<li class="' + x.s + '"><span class="dot ' + x.s + '"></span><div><b>' + esc(label) + '</b>' + (x.v != null ? ' <span class="badge">' + esc(x.v) + '</span>' : '') + '</div></li>';
       }).join('') + '</ul>';
     }
