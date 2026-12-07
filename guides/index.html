@@ -27,10 +27,10 @@ function gtag(){ dataLayer.push(arguments); }
 gtag('js', new Date());
 /* never send the query string to Google: a shared result carries the video id in ?v=.
    page_location is set inside the config call, because the automatic page_view reads it there. */
-gtag('config', 'G-3931V269LB', {
-  page_location: location.origin + location.pathname,
-  page_referrer: (document.referrer || '').split('?')[0].split('#')[0]
-});
+var BS_PAGE = location.origin + location.pathname;
+var BS_REF = (document.referrer || '').split('?')[0].split('#')[0];
+gtag('config', 'G-3931V269LB', { send_page_view: false, page_location: BS_PAGE, page_referrer: BS_REF });
+gtag('event', 'page_view', { page_location: BS_PAGE, page_referrer: BS_REF, page_title: document.title });
 </script>
 </head>
 <body>
