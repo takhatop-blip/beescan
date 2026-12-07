@@ -10,7 +10,7 @@ en: {
   eyebrow:'Free · Bilingual · No account needed',
   h1:'Is your video ready to earn?',
   lede:'Paste a YouTube link. We read what YouTube makes public about the video and its channel, check it against the monetization and advertiser-friendly rules, and tell you in plain words what to fix — title, description, tags, thumbnail, captions, channel progress.',
-  analyze:'Check video', sampleLabel:'Try one:',sample1:'A tech review',sample2:'A cooking video',fileBtn:'Choose a file',fileHint:'or drop a video or audio file here — analysed on your device, never uploaded',
+  analyze:'Check video', sampleLabel:'Try one:',sample1:'A tech review',sample2:'A cooking video',fileBtn:'Choose a file',share:'Share result',shareCopied:'Link copied',shareText:'{n}/100 on BeeScan — is this video ready to earn?',fileHint:'or drop a video or audio file here — analysed on your device, never uploaded',
   honesty:'Watch time, retention and revenue are private to the channel owner. We never guess them — anything only you can see, we say so.',
   howTitle:'How it works',
   how1t:'Paste the link', how1d:'A full URL, a Shorts link, a youtu.be link, or the 11-character video ID.',
@@ -68,7 +68,7 @@ ar: {
   eyebrow:'مجاني · بلغتين · بدون حساب',
   h1:'هل فيديوك جاهز للربح؟',
   lede:'الصق لينك فيديو يوتيوب. بنقرأ اللي يوتيوب بيعلنه عن الفيديو والقناة، ونقارنه بقواعد تحقيق الربح وقواعد المحتوى المناسب للمعلنين، ونقولك بالبلدي إيه اللي يتصلح: العنوان، الوصف، الكلمات المفتاحية، الصورة المصغرة، الترجمة، وحالة القناة.',
-  analyze:'افحص الفيديو', sampleLabel:'جرّب واحد:',sample1:'مراجعة تقنية',sample2:'فيديو طبخ',fileBtn:'اختار ملف',fileHint:'أو اسحب ملف فيديو أو صوت هنا — التحليل على جهازك، والملف ما بيترفعش',
+  analyze:'افحص الفيديو', sampleLabel:'جرّب واحد:',sample1:'مراجعة تقنية',sample2:'فيديو طبخ',fileBtn:'اختار ملف',share:'شارك النتيجة',shareCopied:'تم نسخ الرابط',shareText:'{n}/١٠٠ على BeeScan — الفيديو ده جاهز للربح؟',fileHint:'أو اسحب ملف فيديو أو صوت هنا — التحليل على جهازك، والملف ما بيترفعش',
   honesty:'وقت المشاهدة والاحتفاظ والأرباح دي حاجات صاحب القناة بس. إحنا مش بنخمّنها — وأي حاجة تشوفها إنت لوحدك بنقولك عليها.',
   howTitle:'بيشتغل إزاي',
   how1t:'الصق اللينك', how1d:'لينك كامل، أو لينك شورت، أو youtu.be، أو كود الفيديو ١١ حرف.',
@@ -207,7 +207,7 @@ async function analyze(raw) {
       j = await r.json();
     }
     if (!j.ok) { STATE.error = j.error || 'server'; showError(STATE.error); }
-    else { STATE.data = j; render(j); }
+    else { STATE.data = j; render(j); wireShare(j); }
   } catch (e) {
     STATE.error = 'net'; showError('net');
   } finally {
@@ -218,6 +218,35 @@ async function analyze(raw) {
 function showError(code) {
   const key = code === 'bad_url' ? 'errBad' : code === 'not_found' ? 'errNotFound' : code === 'daily_limit' ? 'errLimit' : code === 'net' ? 'errNet' : 'errServer';
   $('#result').innerHTML = '<div class="err"><h3>' + esc(t('errServer').split('.')[0]) + '</h3><p>' + esc(t(key)) + '</p></div>';
+}
+
+
+/* ---------- share ---------- */
+function wireShare(d) {
+  const id = d && d.video && d.video.id;
+  if (!id) return;
+  try { history.replaceState(null, '', location.pathname + '?v=' + id); } catch (e) {}
+  const url = location.origin + location.pathname + '?v=' + id;
+  const text = t('shareText', { n: (d.score && d.score.total) || 0 });
+  const bar = document.createElement('div');
+  bar.className = 'sharebar';
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip sharebtn'; b.textContent = t('share');
+  b.addEventListener('click', async function () {
+    if (navigator.share) {
+      try { await navigator.share({ title: 'BeeScan', text: text, url: url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    try {
+      await navigator.clipboard.writeText(text + ' ' + url);
+      b.textContent = t('shareCopied');
+      setTimeout(function () { b.textContent = t('share'); }, 2200);
+    } catch (e) {
+      window.prompt(t('share'), url);
+    }
+  });
+  bar.appendChild(b);
+  const res = $('#result');
+  if (res) res.appendChild(bar);
 }
 
 /* ---------- render ---------- */
