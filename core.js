@@ -1,4 +1,4 @@
-/* BeeScan analysis core — public YouTube data only. Runs in the browser and on the server. */
+/* BeeScan analysis core — public YouTube data only. Runs in the visitor's browser; nothing here posts to a server of ours. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.BeeScanCore = factory();
