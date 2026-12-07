@@ -56,6 +56,11 @@
       <button class="chip" data-sample="Ph5b40m7nO4" data-i18n="sample2">A cooking video</button>
     </div>
 
+    <div class="filezone" id="filezone">
+      <input type="file" id="fileInput" accept="video/*,audio/*" hidden>
+      <button type="button" class="chip filebtn" id="fileBtn" data-i18n="fileBtn">Choose a file</button>
+      <span class="file-hint" data-i18n="fileHint">or drop a video or audio file here — analysed on your device, never uploaded</span>
+    </div>
     <p class="honesty" data-i18n="honesty">Watch time, retention and revenue are private to the channel owner. We never guess them — anything only you can see, we say so.</p>
   </section>
 
@@ -127,6 +132,7 @@
 <script src="core.js"></script>
 <script src="config.js"></script>
 <script src="checks.js"></script>
+<script src="local.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
