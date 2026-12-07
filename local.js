@@ -140,9 +140,11 @@
   function probeVideo(file) {
     return new Promise(function (resolve) {
       var el = document.createElement('video');
-      el.preload = 'metadata'; el.muted = true; el.playsInline = true;
+      el.preload = 'metadata'; el.muted = true; el.playsInline = true; el.setAttribute('playsinline', '');
+      el.style.cssText = 'position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
+      document.body.appendChild(el);
       var url = URL.createObjectURL(file), done = false;
-      var finish = function (v) { if (done) return; done = true; URL.revokeObjectURL(url); resolve(v); };
+      var finish = function (v) { if (done) return; done = true; try { el.pause(); } catch (e) {} try { el.remove(); } catch (e) {} URL.revokeObjectURL(url); resolve(v); };
       el.onloadedmetadata = function () {
         var out = { duration: el.duration || 0, width: el.videoWidth || 0, height: el.videoHeight || 0, fps: 0 };
         if (!out.width) { finish(out); return; }
