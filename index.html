@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BeeScan — is your YouTube video ready to earn?</title>
+<meta name="description" content="Paste a YouTube link and get a plain-language check of the title, description, tags, thumbnail, captions, channel and advertiser-friendly risk — with the exact fixes, in Arabic and English.">
+<link rel="canonical" href="https://takhatop-blip.github.io/beescan/">
+<meta name="theme-color" content="#08090B">
+<meta property="og:title" content="BeeScan — is your video ready to earn?">
+<meta property="og:description" content="A free, bilingual readiness check for YouTube videos: metadata, advertiser-friendly risk, channel progress, and the fixes that matter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://takhatop-blip.github.io/beescan/">
+<meta property="og:image" content="https://takhatop-blip.github.io/beescan/icons/og.png">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="./" aria-label="BeeScan">
+    <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
+      <path d="M6 30a14 14 0 1 1 28 0" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" opacity=".28"/>
+      <path d="M6 30a14 14 0 0 1 9.2-13.2" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="20" cy="30" r="2.6" fill="currentColor"/>
+      <path d="M20 30 26.5 19.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <span>Bee<span class="brand-accent">Scan</span></span>
+  </a>
+  <div class="topbar-actions">
+    <button class="ghost-btn" id="installBtn" hidden>Install app</button>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button data-lang="en" class="lang-btn is-on">EN</button>
+      <button data-lang="ar" class="lang-btn">ع</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow" data-i18n="eyebrow">Free · Bilingual · No account needed</p>
+    <h1 data-i18n="h1">Is your video ready to earn?</h1>
+    <p class="lede" data-i18n="lede">Paste a YouTube link. We read what YouTube makes public about the video and its channel, check it against the monetization and advertiser-friendly rules, and tell you in plain words what to fix — title, description, tags, thumbnail, captions, channel progress.</p>
+
+    <form class="analyzer" id="form" autocomplete="off">
+      <div class="field">
+        <svg class="field-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="url" name="url" type="text" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" aria-label="YouTube video link" required>
+      </div>
+      <button class="cta" id="submitBtn" type="submit" data-i18n="analyze">Check video</button>
+    </form>
+    <div class="sample-row">
+      <span data-i18n="sampleLabel">Try one:</span>
+      <button class="chip" data-sample="dQw4w9WgXcQ">Rick Astley — Never Gonna Give You Up</button>
+      <button class="chip" data-sample="jNQXAC9IVRw">Me at the zoo</button>
+    </div>
+
+    <p class="honesty" data-i18n="honesty">Watch time, retention and revenue are private to the channel owner. We never guess them — anything only you can see, we say so.</p>
+  </section>
+
+  <section id="result" class="result" aria-live="polite"></section>
+
+  <section class="band" id="how">
+    <h2 data-i18n="howTitle">How it works</h2>
+    <div class="steps">
+      <div class="step"><span class="step-n">1</span><h3 data-i18n="how1t">Paste the link</h3><p data-i18n="how1d">A full URL, a Shorts link, a youtu.be link, or the 11-character video ID.</p></div>
+      <div class="step"><span class="step-n">2</span><h3 data-i18n="how2t">We read the public data</h3><p data-i18n="how2d">Title, description, tags, category, language, captions flag, thumbnail resolution, duration, views, and the channel's size and recent uploads — from the YouTube Data API.</p></div>
+      <div class="step"><span class="step-n">3</span><h3 data-i18n="how3t">You get a fix list</h3><p data-i18n="how3d">Each item says what is wrong, why it matters, and what to change. Copy the list into your notes and work through it before you publish.</p></div>
+    </div>
+  </section>
+
+  <section class="band" id="checks">
+    <h2 data-i18n="checksTitle">What we check</h2>
+    <div class="check-grid">
+      <div class="mini"><h3 data-i18n="c1t">Title and description</h3><p data-i18n="c1d">Length against what YouTube actually displays, keyword use, hashtag count, chapter timestamps, links, all-caps and clickbait wording.</p></div>
+      <div class="mini"><h3 data-i18n="c2t">Tags and category</h3><p data-i18n="c2d">Tag count and the 500-character limit, duplicates, and whether a category and language are set.</p></div>
+      <div class="mini"><h3 data-i18n="c3t">Thumbnail and captions</h3><p data-i18n="c3d">Whether a max-resolution thumbnail exists, and whether captions are published at all.</p></div>
+      <div class="mini"><h3 data-i18n="c4t">Advertiser-friendly risk</h3><p data-i18n="c4d">A keyword scan of the title, description and tags against the fourteen topics advertisers avoid — profanity, violence, adult content, drugs, firearms, gambling, medical claims, dishonest behaviour and more.</p></div>
+      <div class="mini"><h3 data-i18n="c5t">Channel progress</h3><p data-i18n="c5d">Subscribers against the 1,000 threshold, uploads in the last 90 days, publishing pace, and how recent videos are doing on views.</p></div>
+      <div class="mini"><h3 data-i18n="c6t">Technical basics</h3><p data-i18n="c6d">Duration and format (Shorts or long-form), HD or SD, embeddable, region blocks, and the made-for-kids setting.</p></div>
+    </div>
+  </section>
+
+  <section class="band band-limits" id="limits">
+    <h2 data-i18n="limitsTitle">What we cannot see — and will not invent</h2>
+    <div class="limits-grid">
+      <ul>
+        <li data-i18n="lim1">Watch time and average view duration</li>
+        <li data-i18n="lim2">Audience retention and impressions click-through rate</li>
+        <li data-i18n="lim3">Traffic sources, returning viewers, subscriber growth</li>
+        <li data-i18n="lim4">Revenue, RPM and the ad types served on the video</li>
+        <li data-i18n="lim5">Community Guidelines strikes and any private monetization decision</li>
+      </ul>
+      <div class="limits-note">
+        <p data-i18n="limNote">Those live in YouTube Studio and are visible only to the channel owner. A tool that shows you a number for them from a public link is making it up. Open Studio → Analytics for the real thing, and treat this page as the checklist you work through before you publish.</p>
+        <p data-i18n="limNote2">Monetization is decided by YouTube, not by this page. We check the public rules and the public data; the final call is theirs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <h2 data-i18n="faqTitle">Questions</h2>
+    <div class="faq">
+      <details><summary data-i18n="q1">Does this tell me if my channel is monetized?</summary><p data-i18n="a1">No. Whether a channel is in the YouTube Partner Program is not public data. We check the thresholds and the video itself, and show you how far the channel is from the published requirements.</p></details>
+      <details><summary data-i18n="q2">Is the score YouTube's score?</summary><p data-i18n="a2">No. It is our checklist score: how much of the published guidance this video already satisfies. It is a work order, not a verdict.</p></details>
+      <details><summary data-i18n="q3">Does a green result mean the video will earn?</summary><p data-i18n="a3">No. It means the public checks pass. YouTube still reviews the whole channel, and ad suitability depends on context a keyword scan cannot read.</p></details>
+      <details><summary data-i18n="q4">What are the current thresholds?</summary><p data-i18n="a4">1,000 subscribers with 4,000 public watch hours in the last 12 months, or 1,000 subscribers with 10 million Shorts views in the last 90 days. A lower tier for fan funding exists at 500 subscribers with 3 public uploads in 90 days and 3,000 watch hours or 3 million Shorts views. Rules checked December 2026 — always confirm in YouTube's own help pages, linked below.</p></details>
+      <details><summary data-i18n="q5">Do you store my link?</summary><p data-i18n="a5">The check runs on our server and the result is cached for six hours so repeat checks cost nothing. We keep no accounts, no profiles and no history of what you looked up.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-brand">
+    <strong>BeeScan</strong>
+    <p data-i18n="footTag">A free readiness check for YouTube creators. Arabic and English.</p>
+  </div>
+  <div class="foot-links">
+    <a href="privacy.html" data-i18n="footPrivacy">Privacy</a>
+    <a href="https://support.google.com/youtube/answer/72851" target="_blank" rel="noopener" data-i18n="footYpp">YouTube Partner Program rules</a>
+    <a href="https://support.google.com/youtube/answer/6162278" target="_blank" rel="noopener" data-i18n="footAfg">Advertiser-friendly guidelines</a>
+  </div>
+  <p class="foot-fine" data-i18n="footFine">An independent tool. Not affiliated with YouTube or Google. Rules checked December 2026.</p>
+</footer>
+
+<script src="checks.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
