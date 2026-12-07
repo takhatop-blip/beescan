@@ -286,7 +286,29 @@ function gauge(score) {
     '</svg></div>';
 }
 
+function setShareMeta(d){
+  const v = (d && d.video) || {}, sc = (d && d.score) || {};
+  if (!v.title) return;
+  const n = sc.total || 0;
+  const title = n + '/100 · ' + v.title + ' — BeeScan';
+  const desc = LANG === 'ar'
+    ? ('تقييم BeeScan: ' + n + '/100 لجاهزية الفيديو «' + v.title + '» للربح، مع قائمة ما يحتاج إلى تصحيح.')
+    : ('BeeScan score ' + n + '/100 for "' + v.title + '" — what to fix before it is ready to earn.');
+  document.title = title;
+  function setMeta(sel, attr, val){
+    let el = document.querySelector(sel);
+    if (!el) { el = document.createElement('meta'); el.setAttribute(attr, sel.replace(/^meta\[(?:name|property)=["']|["']\]$/g, '')); document.head.appendChild(el); }
+    el.setAttribute('content', val);
+  }
+  setMeta('meta[name="description"]', 'name', desc);
+  setMeta('meta[property="og:title"]', 'property', title);
+  setMeta('meta[property="og:description"]', 'property', desc);
+  setMeta('meta[name="twitter:title"]', 'name', title);
+  setMeta('meta[name="twitter:description"]', 'name', desc);
+}
+
 function render(d) {
+  setShareMeta(d);
   const v = d.video || {}, ch = d.channel || {}, sc = d.score || { total: 0, parts: {} };
   const checks = d.checks || [];
   const sev = { risk: 0, fix: 1, warn: 2, info: 3, pass: 4 };
