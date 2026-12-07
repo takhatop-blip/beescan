@@ -15,6 +15,8 @@
 window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
 gtag('js', new Date());
+/* never send the query string to Google: a shared result carries the video id in ?v= */
+gtag('set', { page_location: location.origin + location.pathname, page_referrer: (document.referrer || '').split('?')[0].split('#')[0] });
 gtag('config', 'G-3931V269LB');
 </script>
 <style>
