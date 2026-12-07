@@ -71,7 +71,7 @@
     add('desc_hashtags', 'meta', tagsHash === 0 ? 'warn' : tagsHash <= 3 ? 'pass' : tagsHash <= 15 ? 'warn' : 'risk', tagsHash);
     var chapters = /(^|\n)\s*0?0:00/.test(v.desc);
     add('desc_chapters', 'meta', chapters ? 'pass' : 'warn');
-    add('tags_count', 'meta', v.tags.length === 0 ? 'fix' : v.tags.length < 5 ? 'warn' : v.tags.length <= 20 ? 'pass' : 'warn', v.tags.length);
+    add(v.tags.length > 20 ? 'tags_many' : 'tags_count', 'meta', v.tags.length === 0 ? 'fix' : v.tags.length < 5 ? 'warn' : v.tags.length <= 20 ? 'pass' : 'warn', v.tags.length);
     add('tags_chars', 'meta', v.tagsChars > 500 ? 'risk' : 'pass', v.tagsChars);
     var seen = {}, dup = false;
     v.tags.forEach(function (x) { var k = String(x).toLowerCase(); if (seen[k]) dup = true; seen[k] = 1; });
