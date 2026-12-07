@@ -297,7 +297,7 @@
       }).join('') + '</ul>';
     }
     html += '<h3 class="localt">' + esc(L.notes) + '</h3><dl class="localrows">' + rows.map(function (r) {
-      return '<div><dt>' + esc(r[0]) + '</dt><dd><bdi>' + esc(r[1]) + '</bdi></dd></div>';
+      return '<div><dt>' + esc(r[0]) + '</dt><dd dir="ltr">' + esc(r[1]) + '</dd></div>';
     }).join('') + '</dl>';
     if (o.bigFile) html += '<p class="localfoot">' + esc(L.bigFile) + '</p>';
     html += '<p class="localwarn"><b>' + esc(L.notChecked) + '</b> ' + esc(L.noClaim) + '</p></div>';
