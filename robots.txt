@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://takhatop-blip.github.io/beescan/sitemap.xml
