@@ -2,4 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://takhatop-blip.github.io/beescan/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://takhatop-blip.github.io/beescan/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://takhatop-blip.github.io/beescan/about.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://takhatop-blip.github.io/beescan/guides/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://takhatop-blip.github.io/beescan/guides/ypp-requirements.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://takhatop-blip.github.io/beescan/guides/why-not-eligible.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://takhatop-blip.github.io/beescan/guides/reused-content.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://takhatop-blip.github.io/beescan/guides/advertiser-friendly.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://takhatop-blip.github.io/beescan/guides/description.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
