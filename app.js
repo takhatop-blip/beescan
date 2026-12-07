@@ -180,7 +180,7 @@ function applyLang(lang) {
   $$('.lang-btn').forEach((b) => b.classList.toggle('is-on', b.dataset.lang === lang));
   $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   const ib = $('#installBtn'); if (ib) ib.textContent = t('installApp');
-  $('#url').placeholder = lang === 'ar' ? 'https://www.youtube.com/watch?v=…' : 'https://www.youtube.com/watch?v=…';
+  $('#url').placeholder = lang === 'ar' ? 'الصق رابط يوتيوب' : 'Paste a YouTube link';
   if (STATE.data) { render(STATE.data); if (typeof wireShare === 'function') wireShare(STATE.data); }
   else if (STATE.error) showError(STATE.error);
 }
