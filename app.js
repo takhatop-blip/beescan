@@ -10,7 +10,7 @@ en: {
   eyebrow:'Free · Bilingual · No account needed',
   h1:'Is your video ready to earn?',
   lede:'Paste a YouTube link. We read what YouTube makes public about the video and its channel, check it against the monetization and advertiser-friendly rules, and tell you in plain words what to fix — title, description, tags, thumbnail, captions, channel progress.',
-  analyze:'Check video', sampleLabel:'Try one:',sample1:'A tech review',sample2:'A cooking video',
+  analyze:'Check video', sampleLabel:'Try one:',sample1:'A tech review',sample2:'A cooking video',fileBtn:'Choose a file',fileHint:'or drop a video or audio file here — analysed on your device, never uploaded',
   honesty:'Watch time, retention and revenue are private to the channel owner. We never guess them — anything only you can see, we say so.',
   howTitle:'How it works',
   how1t:'Paste the link', how1d:'A full URL, a Shorts link, a youtu.be link, or the 11-character video ID.',
@@ -68,7 +68,7 @@ ar: {
   eyebrow:'مجاني · بلغتين · بدون حساب',
   h1:'هل فيديوك جاهز للربح؟',
   lede:'الصق لينك فيديو يوتيوب. بنقرأ اللي يوتيوب بيعلنه عن الفيديو والقناة، ونقارنه بقواعد تحقيق الربح وقواعد المحتوى المناسب للمعلنين، ونقولك بالبلدي إيه اللي يتصلح: العنوان، الوصف، الكلمات المفتاحية، الصورة المصغرة، الترجمة، وحالة القناة.',
-  analyze:'افحص الفيديو', sampleLabel:'جرّب واحد:',sample1:'مراجعة تقنية',sample2:'فيديو طبخ',
+  analyze:'افحص الفيديو', sampleLabel:'جرّب واحد:',sample1:'مراجعة تقنية',sample2:'فيديو طبخ',fileBtn:'اختار ملف',fileHint:'أو اسحب ملف فيديو أو صوت هنا — التحليل على جهازك، والملف ما بيترفعش',
   honesty:'وقت المشاهدة والاحتفاظ والأرباح دي حاجات صاحب القناة بس. إحنا مش بنخمّنها — وأي حاجة تشوفها إنت لوحدك بنقولك عليها.',
   howTitle:'بيشتغل إزاي',
   how1t:'الصق اللينك', how1d:'لينك كامل، أو لينك شورت، أو youtu.be، أو كود الفيديو ١١ حرف.',
@@ -326,6 +326,29 @@ function render(d) {
 }
 
 /* ---------- boot ---------- */
+
+/* ---------- local file ---------- */
+async function runFile(file) {
+  if (!window.BeeScanLocal) return;
+  $('#result').innerHTML = '<div class="loading"><span class="spinner"></span><span>' + esc(t('loading')) + '</span></div>';
+  $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const o = await window.BeeScanLocal.analyzeFile(file);
+  if (!o || !o.ok) {
+    $('#result').innerHTML = '<div class="err"><h3>' + esc(t('errServer').split('.')[0]) + '</h3><p>' + esc((window.BeeScanLocal.COPY[LANG] || {}).err || '') + '</p></div>';
+    return;
+  }
+  $('#result').innerHTML = window.BeeScanLocal.renderLocal(o, LANG);
+}
+(function wireFile(){
+  const fz = $('#filezone'), fi = $('#fileInput'), fb = $('#fileBtn');
+  if (!fz || !fi || !fb) return;
+  fb.addEventListener('click', function(){ fi.click(); });
+  fi.addEventListener('change', function(){ if (fi.files && fi.files[0]) runFile(fi.files[0]); });
+  ['dragenter','dragover'].forEach(function(ev){ fz.addEventListener(ev, function(e){ e.preventDefault(); fz.classList.add('over'); }); });
+  ['dragleave','drop'].forEach(function(ev){ fz.addEventListener(ev, function(e){ e.preventDefault(); fz.classList.remove('over'); }); });
+  fz.addEventListener('drop', function(e){ const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) runFile(f); });
+})();
+
 (function boot(){
   $('#form').addEventListener('submit', function(e){ e.preventDefault(); analyze($('#url').value); });
   $$('.chip').forEach(function(b){ b.addEventListener('click', function(){ var u='https://www.youtube.com/watch?v='+b.dataset.sample; $('#url').value=u; analyze(u); }); });
