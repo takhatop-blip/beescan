@@ -1,5 +1,9 @@
 /* BeeScan front end — bilingual, static, talks to the analysis API. */
 const API = '/api/analyze';
+const KEY = window.BEESCAN_KEY || '';
+const TTL = 6 * 3600 * 1000;
+function cacheGet(id){ try { var r = JSON.parse(localStorage.getItem('bs:' + id) || 'null'); if (r && Date.now() - r.t < TTL) return r.d; } catch (e) {} return null; }
+function cacheSet(id, d){ try { localStorage.setItem('bs:' + id, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {} }
 
 const I18N = {
 en: {
@@ -188,8 +192,20 @@ async function analyze(raw) {
   $('#result').innerHTML = '<div class="loading"><span class="spinner"></span><span>' + esc(t('loading')) + '</span></div>';
   $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' });
   try {
-    const r = await fetch(API + '?v=' + encodeURIComponent(q));
-    const j = await r.json();
+    const core = window.BeeScanCore;
+    const id = core ? core.extractId(q) : '';
+    let j;
+    if (core && KEY && id) {
+      const hit = cacheGet(id);
+      if (hit) { j = Object.assign({}, hit, { cached: true }); }
+      else {
+        j = await core.analyzeWithKey(KEY, id);
+        if (j.ok) cacheSet(id, j);
+      }
+    } else {
+      const r = await fetch(API + '?v=' + encodeURIComponent(q));
+      j = await r.json();
+    }
     if (!j.ok) { STATE.error = j.error || 'server'; showError(STATE.error); }
     else { STATE.data = j; render(j); }
   } catch (e) {
