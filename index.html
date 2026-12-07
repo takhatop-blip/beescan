@@ -29,6 +29,19 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts.css?v=20261207n">
 <link rel="stylesheet" href="app.css?v=20261207n">
+<script>
+/* A shared result carries the video id in ?v=. Keep it in memory, then clean the address bar
+   before the analytics tag loads, so no request can carry it. The share button rebuilds the link. */
+(function () {
+  try {
+    var v = new URLSearchParams(location.search).get('v');
+    if (v) window.BS_SHARED_V = v;
+  } catch (e) {}
+  if (location.search) {
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+  }
+})();
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3931V269LB"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -38,8 +51,7 @@ gtag('js', new Date());
    page_location is set inside the config call, because the automatic page_view reads it there. */
 var BS_PAGE = location.origin + location.pathname;
 var BS_REF = (document.referrer || '').split('?')[0].split('#')[0];
-gtag('config', 'G-3931V269LB', { send_page_view: false, page_location: BS_PAGE, page_referrer: BS_REF });
-/* no page_view is sent at all: the three events carry what we measure, and nothing carries the ?v= id */
+gtag('config', 'G-3931V269LB', { page_location: BS_PAGE, page_referrer: BS_REF });
 </script>
 </head>
 <body>
