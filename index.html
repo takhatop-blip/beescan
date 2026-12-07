@@ -27,8 +27,8 @@
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="fonts.css?v=20261208d">
-<link rel="stylesheet" href="app.css?v=20261208d">
+<link rel="stylesheet" href="fonts.css?v=20261209a">
+<link rel="stylesheet" href="app.css?v=20261209a">
 <script>
 /* A shared result carries the video id in ?v=. Keep it in memory, then clean the address bar
    before the analytics tag loads, so no request can carry it. The share button rebuilds the link. */
@@ -104,7 +104,7 @@ gtag('config', 'G-3931V269LB', { page_location: BS_PAGE, page_referrer: BS_REF }
     <h2 data-i18n="howTitle">How it works</h2>
     <div class="steps">
       <div class="step"><span class="step-n">1</span><h3 data-i18n="how1t">Paste the link</h3><p data-i18n="how1d">A full URL, a Shorts link, a youtu.be link, or the 11-character video ID.</p></div>
-      <div class="step"><span class="step-n">2</span><h3 data-i18n="how2t">We read the public data</h3><p data-i18n="how2d">Title, description, tags, category, language, captions flag, thumbnail resolution, duration, views, and the channel's size and recent uploads — from the YouTube Data API.</p></div>
+      <div class="step"><span class="step-n">2</span><h3 data-i18n="how2t">We read the public data</h3><p data-i18n="how2d">Title, description, tags, category, language, captions flag, thumbnail resolution, duration, views, and the channel's size and recent uploads — read straight from the YouTube Data API by your own browser.</p></div>
       <div class="step"><span class="step-n">3</span><h3 data-i18n="how3t">You get a fix list</h3><p data-i18n="how3d">Each item says what is wrong, why it matters, and what to change. Copy the list into your notes and work through it before you publish.</p></div>
     </div>
   </section>
@@ -145,7 +145,7 @@ gtag('config', 'G-3931V269LB', { page_location: BS_PAGE, page_referrer: BS_REF }
       <details><summary data-i18n="q2">Is the score YouTube's score?</summary><p data-i18n="a2">No. It is our checklist score: how much of the published guidance this video already satisfies. It is a work order, not a verdict.</p></details>
       <details><summary data-i18n="q3">Does a green result mean the video will earn?</summary><p data-i18n="a3">No. It means the public checks pass. YouTube still reviews the whole channel, and ad suitability depends on context a keyword scan cannot read.</p></details>
       <details><summary data-i18n="q4">What are the current thresholds?</summary><p data-i18n="a4">1,000 subscribers with 4,000 public watch hours in the last 12 months, or 1,000 subscribers with 10 million Shorts views in the last 90 days. A lower tier for fan funding exists at 500 subscribers with 3 public uploads in 90 days and 3,000 watch hours or 3 million Shorts views. Rules checked December 2026 — always confirm in YouTube's own help pages, linked below.</p></details>
-      <details><summary data-i18n="q5">Do you store my link?</summary><p data-i18n="a5">The check runs on our server and the result is cached for six hours so repeat checks cost nothing. We keep no accounts, no profiles and no history of what you looked up.</p></details>
+      <details><summary data-i18n="q5">Do you store my link?</summary><p data-i18n="a5">Nothing is sent to us. BeeScan is a set of static files, and the check itself runs in your browser, which asks the public YouTube Data API for the video and channel data directly. The result is kept in your own browser for six hours, so a repeat check costs no API quota. We keep no accounts, no profiles and no record of what you looked up.</p></details>
     </div>
   </section>
 </main>
@@ -165,10 +165,10 @@ gtag('config', 'G-3931V269LB', { page_location: BS_PAGE, page_referrer: BS_REF }
   <p class="foot-fine" data-i18n="footFine">An independent tool. Not affiliated with YouTube or Google. Rules checked December 2026.</p>
 </footer>
 
-<script src="core.js?v=20261208d"></script>
-<script src="config.js?v=20261208d"></script>
-<script src="checks.js?v=20261208d"></script>
-<script src="local.js?v=20261208d"></script>
-<script src="app.js?v=20261208d"></script>
+<script src="core.js?v=20261209a"></script>
+<script src="config.js?v=20261209a"></script>
+<script src="checks.js?v=20261209a"></script>
+<script src="local.js?v=20261209a"></script>
+<script src="app.js?v=20261209a"></script>
 </body>
 </html>

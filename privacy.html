@@ -1,7 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BeeScan — Privacy</title>
+<meta name="description" content="What BeeScan stores, what it sends, and what it never sees: the check runs in your browser, the link is never sent to us, and your file never leaves your device.">
+<link rel="canonical" href="https://takhatop-blip.github.io/beescan/privacy.html">
+<meta name="theme-color" content="#08090B">
+<meta property="og:title" content="BeeScan — Privacy">
+<meta property="og:description" content="The check runs in your browser. The link is never sent to us, and your file never leaves your device.">
+<meta property="og:url" content="https://takhatop-blip.github.io/beescan/privacy.html">
+<meta property="og:image" content="https://takhatop-blip.github.io/beescan/icons/og.png">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="app.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3931V269LB"></script>
@@ -15,28 +23,151 @@ var BS_PAGE = location.origin + location.pathname;
 var BS_REF = (document.referrer || '').split('?')[0].split('#')[0];
 gtag('config', 'G-3931V269LB', { page_location: BS_PAGE, page_referrer: BS_REF });
 </script>
+<style>
+  .doc{max-width:820px;margin:0 auto;padding:0 24px 70px}
+  .doc h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,48px);margin:26px 0 10px;line-height:1.1}
+  .doc h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,28px);margin:36px 0 8px;letter-spacing:-.01em}
+  .doc p,.doc li{color:#D9D6CF;font-size:16px;line-height:1.7}
+  .doc ul{padding-inline-start:20px}
+  .doc li{margin-bottom:8px}
+  .doc .lead{color:var(--muted);font-size:17.5px;margin:0 0 8px}
+  .doc a{color:var(--amber)}
+  .doc code{font-size:14px;background:rgba(255,255,255,.07);padding:2px 5px;border-radius:5px}
+  .doc .rule{height:1px;background:rgba(255,255,255,.1);margin:56px 0 0}
+  .doc .mail{display:inline-block;margin-top:6px;padding:11px 18px;border:1px solid rgba(242,179,61,.4);border-radius:999px;background:rgba(242,179,61,.08);text-decoration:none}
+  .doc .back{margin-top:34px;display:inline-block}
+  .doc .stamp{color:var(--muted-2);font-size:14px;margin-top:26px}
+  .doc [dir="rtl"]{font-family:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;line-height:1.9}
+  .doc [dir="rtl"] h1,.doc [dir="rtl"] h2{font-family:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;font-weight:600}
+</style>
 </head><body>
+<div class="grain" aria-hidden="true"></div>
 <header class="topbar"><a class="brand" href="./"><img class="brand-mark" src="icons/mark-64.png" width="30" height="30" alt=""><span>Bee<span class="brand-accent">Scan</span></span></a></header>
-<main class="band" style="max-width:820px">
-<h1 style="font-family:var(--serif);font-weight:400;font-size:44px;margin:20px 0 10px">Privacy</h1>
-<p class="lede" style="text-align:start;margin:0 0 24px">BeeScan is a free readiness check for YouTube videos. This page explains exactly what it stores and what it does not.</p>
-<h2>Files you analyse yourself</h2>
-<p>You can also drop a video or audio file on BeeScan. That file never leaves your device: the browser reads it locally, measures the duration, resolution, frame rate, sample rate, loudness, peaks, clipping and silence, and nothing is uploaded, stored or logged. Close the tab and it is gone.</p>
-<h2>What we collect</h2>
-<p>There is no account, no sign-up, no profile and no history of the links you check. The one thing we do count is visits and button use, through Google Analytics — explained under "Cookies and analytics" below.</p>
+<main class="doc">
+
+<section lang="en" dir="ltr">
+<h1>Privacy</h1>
+<p class="lead">BeeScan checks a YouTube video and tells you what to fix. This page says exactly what happens to your link, your file and your visit.</p>
+
+<h2>Where BeeScan runs</h2>
+<p>BeeScan is a set of plain files: HTML, CSS and JavaScript. There is no application server of ours in the middle, and no database behind the page. The files are served by GitHub Pages, with a mirror on Vercel that serves the same files. When you check a video, the check runs inside your browser, on your device.</p>
+
 <h2>What happens when you check a video</h2>
-<p>There is no server in the middle. Your browser reads the video ID from the link you pasted and calls the YouTube Data API directly, with a public Google key that is restricted to this site's address and to the YouTube Data API only. It asks for public information about that video and its channel, and the check runs in the page you are looking at. The link itself is never sent to BeeScan, because there is no BeeScan server to send it to.</p>
-<p>The result is cached in your own browser for six hours, so repeat checks cost no API quota. That cache holds public video data keyed by video ID, stays on your device, and is cleared by clearing site data.</p>
-<h2>Cookies and analytics</h2>
-<p>BeeScan uses Google Analytics 4 to count visits and see which pages and buttons get used, so we can tell whether the tool actually works. It sets first-party cookies in your browser (names starting <code>_ga</code>), and it records your approximate location from your IP address, your device and browser type, the page you opened, and which of three events you trigger: a link check, a file check, or opening a shared result.</p>
-<p>What it does not get: the address bar is stripped before anything is sent, so the <code>?v=</code> video ID on a shared result never reaches Google; the link you check, the video title, the score, and anything about the files you drop are not sent either. The events carry only the page you were on, your language, and for a link check whether the result came from the six-hour cache.</p>
-<p>There are no advertising trackers and no third-party embeds on this site. Your language choice is stored in your own browser's local storage and never sent to us.</p>
-<p>To opt out of Google Analytics everywhere, install Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">Analytics opt-out add-on</a>, or block <code>googletagmanager.com</code> in your browser or extension. The tool keeps working with analytics blocked.</p>
-<h2>YouTube</h2>
-<p>BeeScan is an independent tool. It is not affiliated with YouTube or Google, and it uses the YouTube Data API only to read public video and channel data.</p>
-<h2>Contact</h2>
-<p>Questions about this page: beemagicai.official@gmail.com</p>
-<p style="margin-top:34px"><a href="./">← Back to BeeScan</a></p>
+<p>Your browser reads the video ID out of the link you pasted and calls the public YouTube Data API directly, with a Google API key that is restricted to this site's addresses and to the YouTube Data API only. It asks for public information about the video and its channel: title, description, tags, category, language, captions flag, duration, views, subscriber count and the channel's recent uploads. It also requests the video's thumbnail image from Google's image host.</p>
+<p>Those requests go from your browser to Google, not to us. We never receive your link, the video ID, or the data that comes back, and there is no BeeScan account to attach it to. Google handles those requests as the API provider, under <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google's privacy policy</a>.</p>
+
+<h2>What stays in your browser</h2>
+<ul>
+  <li>The result of a check is cached in your browser's local storage for six hours, so checking the same video again costs no API quota. The cache holds public video data keyed by video ID, and it stays on your device.</li>
+  <li>Your language choice (English or Arabic) is stored in the same place.</li>
+  <li>Clearing this site's data in your browser removes both. Nothing is stored on a server, because there is no server to store it on.</li>
+</ul>
+
+<h2>Files you check on your device</h2>
+<p>You can drop a video or audio file on BeeScan instead of a link. That file never leaves your device: the browser reads it locally and measures duration, resolution, frame rate, sample rate, loudness, peaks, clipping and silence. Nothing is uploaded, stored or logged, and closing the tab discards it.</p>
+
+<h2>Analytics</h2>
+<p>We use Google Analytics 4 (measurement ID <code>G-3931V269LB</code>) to count visits and see which pages and buttons get used, so we can tell whether the tool actually works. It sets first-party cookies in your browser (names starting <code>_ga</code>) and records your approximate location from your IP address, your device and browser type, the page you opened, and which of three events you trigger: a link check, a file check, or opening a shared result.</p>
+<p>What it does not get:</p>
+<ul>
+  <li>The video ID or the link you checked. The address bar is stripped of its query string before the analytics tag loads, and the Analytics property is also set to redact the <code>v</code> parameter, so a shared result's video ID cannot land in the page address it records.</li>
+  <li>The video title, the channel name, the checklist rows, or anything about a file you drop.</li>
+</ul>
+<p>The link-check event carries one number from the result, the checklist score out of 100, and whether that result came from the six-hour cache. It carries nothing that identifies you.</p>
+<p>There are no advertising trackers, no remarketing tags and no third-party embeds on this site.</p>
+
+<h2>Sharing a result</h2>
+<p>The share button builds a link that carries the video ID, like <code>?v=VIDEOID</code>. That link is what you send, to whoever you choose. When someone opens it, the page keeps the ID in memory, cleans the address bar before the analytics tag loads, and rebuilds the share link when it is needed again.</p>
+
+<h2>What we never do</h2>
+<ul>
+  <li>No accounts, no sign-up, no profile, no history of the links you check.</li>
+  <li>No selling, renting or sharing of anything with advertisers or data brokers.</li>
+  <li>No use of the YouTube API data for anything except showing you the check in front of you.</li>
+</ul>
+
+<h2>Hosting</h2>
+<p>Like any web host, GitHub Pages and Vercel see the requests they serve, including your IP address and browser details, in their own logs. They keep those logs under their own policies. We do not build profiles from them and we do not combine them with anything else.</p>
+
+<h2>Your choices</h2>
+<ul>
+  <li>To opt out of Google Analytics everywhere, install Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">Analytics opt-out add-on</a>.</li>
+  <li>Blocking <code>googletagmanager.com</code> in your browser or an extension also works. The tool keeps working with analytics blocked.</li>
+  <li>Clearing this site's data removes the cache and your language choice.</li>
+</ul>
+
+<h2>YouTube and Google</h2>
+<p>BeeScan is an independent tool. It is not affiliated with, endorsed by, or operated by YouTube or Google. It uses the YouTube Data API only to read public video and channel data.</p>
+
+<h2>Changes and contact</h2>
+<p>If this page changes in a way that affects what is collected, the change is written here and the date below moves. Questions about this page: write to the address below.</p>
+<a class="mail" href="mailto:beemagicai.official@gmail.com">beemagicai.official@gmail.com</a>
+<p class="stamp">Last updated: December 2026.</p>
+<p class="back"><a href="./">← Back to BeeScan</a></p>
+</section>
+
+<div class="rule"></div>
+
+<section lang="ar" dir="rtl">
+<h1>الخصوصية</h1>
+<p class="lead">يفحص BeeScan فيديو على يوتيوب ويقول لك ما الذي يجب إصلاحه. وتشرح هذه الصفحة بالتفصيل ما يحدث للرابط الذي تلصقه، وللملف الذي تختاره، ولزيارتك.</p>
+
+<h2>أين يعمل BeeScan</h2>
+<p>BeeScan مجموعة ملفات ثابتة: HTML وCSS وJavaScript. لا يوجد خادم تطبيقات لنا في المنتصف، ولا قاعدة بيانات خلف الصفحة. تُقدَّم الملفات من GitHub Pages، ومن نسخة مطابقة على Vercel تقدّم الملفات نفسها. وعند فحص فيديو، يجري الفحص داخل متصفحك على جهازك.</p>
+
+<h2>ما يحدث عند فحص فيديو</h2>
+<p>يستخرج متصفحك معرّف الفيديو من الرابط الذي لصقته، ثم ينادي واجهة يوتيوب العامة مباشرة، بمفتاح Google مقصور على عناوين هذا الموقع وعلى واجهة يوتيوب وحدها. يطلب معلومات عامة عن الفيديو وقناته: العنوان والوصف والوسوم والتصنيف واللغة ووجود الترجمة والمدة والمشاهدات وعدد المشتركين وأحدث ما نُشر على القناة. ويطلب أيضًا صورة الفيديو المصغّرة من مضيف صور Google.</p>
+<p>تذهب هذه الطلبات من متصفحك إلى Google، لا إلينا. ولا نستقبل رابطك ولا معرّف الفيديو ولا البيانات التي تعود، ولا يوجد حساب على BeeScan تُربط به. وتتعامل Google مع هذه الطلبات بوصفها مزوّد الواجهة، وفق <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">سياسة خصوصية Google</a>.</p>
+
+<h2>ما يبقى في متصفحك</h2>
+<ul>
+  <li>تُحفظ نتيجة الفحص في التخزين المحلي لمتصفحك ست ساعات، حتى لا يستهلك فحص الفيديو نفسه حصة الواجهة مرة أخرى. والذاكرة تحتوي بيانات عامة عن الفيديو، مربوطة بمعرّف الفيديو، وتبقى على جهازك.</li>
+  <li>يُحفظ اختيارك للغة (العربية أو الإنجليزية) في المكان نفسه.</li>
+  <li>مسح بيانات هذا الموقع من متصفحك يزيل الاثنين. ولا شيء محفوظ على خادم، لأنه لا يوجد خادم يُحفظ عليه.</li>
+</ul>
+
+<h2>الملفات التي تفحصها على جهازك</h2>
+<p>يمكنك إسقاط ملف فيديو أو صوت على BeeScan بدل الرابط. وهذا الملف لا يترك جهازك أبدًا: يقرأه المتصفح محليًا ويقيس المدة والدقة ومعدل الإطارات ومعدل العينات ومستوى الصوت وأعلى نقطة والتقطيع والصمت. ولا يُرفع شيء ولا يُحفظ ولا يُسجَّل، وإغلاق التبويب يتخلص منه.</p>
+
+<h2>التحليلات</h2>
+<p>نستخدم «إحصاءات Google 4» (معرّف القياس <code>G-3931V269LB</code>) لعدّ الزيارات ومعرفة الصفحات والأزرار المستخدمة، حتى نعرف هل الأداة تعمل فعلًا. وتضع ملفات تعريف ارتباط من الطرف الأول في متصفحك (أسماؤها تبدأ بـ<code>_ga</code>)، وتسجّل موقعك التقريبي من عنوان IP، ونوع جهازك ومتصفحك، والصفحة التي فتحتها، وأيًّا من ثلاثة أحداث شغّلتها: فحص رابط، أو فحص ملف، أو فتح نتيجة مشتركة.</p>
+<p>وما لا تحصل عليه:</p>
+<ul>
+  <li>معرّف الفيديو ولا الرابط الذي فحصته. يُنزع نص الاستعلام من شريط العنوان قبل تحميل وسم التحليلات، كما أن خاصية «إحصاءات Google» مضبوطة على إخفاء المعلمة <code>v</code>، فلا يمكن أن يصل معرّف فيديو من نتيجة مشتركة إلى العنوان الذي تسجّله.</li>
+  <li>عنوان الفيديو، ولا اسم القناة، ولا بنود قائمة الفحص، ولا أي شيء عن ملف تسقطه.</li>
+</ul>
+<p>ويحمل حدث فحص الرابط رقمًا واحدًا من النتيجة: درجة الفحص من ١٠٠، وهل جاءت النتيجة من ذاكرة الست ساعات. ولا يحمل أي شيء يعرّف بك.</p>
+<p>ولا توجد أدوات تتبّع إعلانية، ولا وسوم إعادة استهداف، ولا أي محتوى مضمّن من طرف ثالث في هذا الموقع.</p>
+
+<h2>مشاركة النتيجة</h2>
+<p>يبني زر المشاركة رابطًا يحمل معرّف الفيديو، مثل <code>?v=VIDEOID</code>. وهذا الرابط هو ما ترسله، إلى من تختار. وعندما يفتحه أحد، تحتفظ الصفحة بالمعرّف في الذاكرة، وتنظّف شريط العنوان قبل تحميل وسم التحليلات، وتعبد بناء رابط المشاركة عند الحاجة إليه مرة أخرى.</p>
+
+<h2>ما لا نفعله أبدًا</h2>
+<ul>
+  <li>لا حسابات، ولا تسجيل، ولا ملف شخصي، ولا سجل للروابط التي تفحصها.</li>
+  <li>لا بيع ولا تأجير ولا مشاركة لأي شيء مع المعلنين أو وسطاء البيانات.</li>
+  <li>لا استخدام لبيانات واجهة يوتيوب في غير عرض الفحص أمامك.</li>
+</ul>
+
+<h2>الاستضافة</h2>
+<p>مثل أي مضيف ويب، ترى GitHub Pages وVercel الطلبات التي تقدّمانها، ومنها عنوان IP وتفاصيل المتصفح، في سجلاتهما الخاصة، وتحتفظ بها وفق سياساتهما. ولا نبني منها ملفات تعريف، ولا ندمجها مع أي شيء آخر.</p>
+
+<h2>خياراتك</h2>
+<ul>
+  <li>لإلغاء «إحصاءات Google» في كل المواقع، ثبّت <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">إضافة إلغاء الاشتراك في الإحصاءات</a> من Google.</li>
+  <li>وحجب <code>googletagmanager.com</code> في متصفحك أو بإضافة يعمل أيضًا. وتبقى الأداة تعمل والتحليلات محجوبة.</li>
+  <li>ومسح بيانات هذا الموقع يزيل الذاكرة واختيار اللغة.</li>
+</ul>
+
+<h2>يوتيوب وGoogle</h2>
+<p>BeeScan أداة مستقلة، غير تابعة ليوتيوب أو Google ولا معتمدة منهما ولا مُدارة بواسطتهما. ويستخدم واجهة بيانات يوتيوب لقراءة بيانات الفيديو والقناة العامة فقط.</p>
+
+<h2>التغييرات والتواصل</h2>
+<p>إذا تغيّرت هذه الصفحة بشكل يؤثر في ما يُجمع، فسيُكتب التغيير هنا ويتحرك التاريخ أدناه. وللأسئلة عن هذه الصفحة، اكتب إلى العنوان أدناه.</p>
+<a class="mail" href="mailto:beemagicai.official@gmail.com">beemagicai.official@gmail.com</a>
+<p class="stamp">آخر تحديث: ديسمبر ٢٠٢٦.</p>
+<p class="back"><a href="./">→ العودة إلى BeeScan</a></p>
+</section>
+
 </main>
-<footer class="foot"><p class="foot-fine">An independent tool. Not affiliated with YouTube or Google. Rules checked December 2026.</p></footer>
 </body></html>

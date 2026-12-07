@@ -1,5 +1,5 @@
-/* BeeScan front end — bilingual, static, talks to the analysis API. */
-const API = '/api/analyze';
+/* BeeScan front end — bilingual, static. The check runs in the browser against the public
+   YouTube Data API: no request of ours carries the link, and there is no analysis endpoint. */
 const KEY = window.BEESCAN_KEY || '';
 const TTL = 6 * 3600 * 1000;
 /* Bump CACHE_V whenever a verdict code or its copy changes: a cached result carries the codes
@@ -24,7 +24,7 @@ en: {
   honesty:'Watch time, retention and revenue are private to the channel owner. We never guess them — anything only you can see, we say so.',
   howTitle:'How it works',
   how1t:'Paste the link', how1d:'A full URL, a Shorts link, a youtu.be link, or the 11-character video ID.',
-  how2t:'We read the public data', how2d:'Title, description, tags, category, language, captions flag, thumbnail resolution, duration, views, and the channel\u2019s size and recent uploads — from the YouTube Data API.',
+  how2t:'We read the public data', how2d:'Title, description, tags, category, language, captions flag, thumbnail resolution, duration, views, and the channel\u2019s size and recent uploads — read straight from the YouTube Data API by your own browser.',
   how3t:'You get a fix list', how3d:'Each item says what is wrong, why it matters, and what to change. Copy the list into your notes and work through it before you publish.',
   checksTitle:'What we check',
   c1t:'Title and description', c1d:'Length against what YouTube actually displays, keyword use, hashtag count, chapter timestamps, links, all-caps and clickbait wording.',
@@ -44,7 +44,7 @@ en: {
   q2:'Is the score YouTube\u2019s score?', a2:'No. It is our checklist score: how much of the published guidance this video already satisfies. It is a work order, not a verdict.',
   q3:'Does a green result mean the video will earn?', a3:'No. It means the public checks pass. YouTube still reviews the whole channel, and ad suitability depends on context a keyword scan cannot read.',
   q4:'What are the current thresholds?', a4:'1,000 subscribers with 4,000 public watch hours in the last 12 months, or 1,000 subscribers with 10 million Shorts views in the last 90 days. In some countries there is also a lower tier for fan funding only, not ads: 500 subscribers with 3 public uploads in 90 days, plus 3,000 watch hours or 3 million Shorts views. Rules checked December 2026 — always confirm in YouTube\u2019s own help pages, linked below.',
-  q5:'Do you store my link?', a5:'The link is checked in your own browser, straight against the public YouTube API. The result is kept in your browser for six hours so repeat checks cost nothing, and files you drop never leave your device. We keep no accounts, no profiles and no history of what you looked up.',
+  q5:'Do you store my link?', a5:'Nothing is sent to us. BeeScan is a set of static files, and the check runs in your browser, which asks the public YouTube Data API for the video and channel data directly. The result is kept in your own browser for six hours, so a repeat check costs no API quota, and files you drop never leave your device. We keep no accounts, no profiles and no record of what you looked up.',
   footTag:'A free readiness check for YouTube creators. Arabic and English.',
   footPrivacy:'Privacy', footGuides:'Guides', footAbout:'About', footYpp:'YouTube Partner Program rules', footAfg:'Advertiser-friendly guidelines',
   footFine:'Not affiliated with, endorsed by, or operated by YouTube or Google. Rules checked December 2026.',
@@ -69,8 +69,8 @@ en: {
   errTitle:'Couldn\u2019t finish the check',
   errBad:'That link does not look like a YouTube video. Paste a watch, Shorts, youtu.be or embed link.',
   errNotFound:'YouTube has no public video with that ID. It may be private, deleted, or the link may be mistyped.',
-  errLimit:'The daily analysis limit is reached. Try again tomorrow — the limit protects a shared API quota.',
-  errServer:'The checker could not reach YouTube just now. Try again in a minute.',
+  errLimit:'The shared YouTube API quota for today is used up. Try again tomorrow.',
+  errServer:'Your browser could not get an answer from the YouTube Data API just now. Try again in a minute.',
   errNet:'Could not reach the checker. Check your connection and try again.',
   unknown:'Not public',
   category:'Category', publishedOn:'Published', langSet:'Language set', audioLang:'Audio language'
@@ -83,7 +83,7 @@ ar: {
   honesty:'وقت المشاهدة والاحتفاظ والأرباح معلومات يراها صاحب القناة وحده. لا نخمّنها، وأي شيء تراه أنت وحدك نقول لك إنه كذلك.',
   howTitle:'كيف يعمل',
   how1t:'الصق الرابط', how1d:'رابط كامل، أو رابط شورت، أو youtu.be، أو معرّف الفيديو المكوّن من ١١ حرفًا.',
-  how2t:'نقرأ البيانات العامة', how2d:'العنوان، الوصف، الكلمات المفتاحية، التصنيف، اللغة، وجود ترجمة، دقة الصورة المصغرة، المدة، المشاهدات، وحجم القناة وآخر فيديوهاتها — من YouTube Data API.',
+  how2t:'نقرأ البيانات العامة', how2d:'العنوان، الوصف، الكلمات المفتاحية، التصنيف، اللغة، وجود ترجمة، دقة الصورة المصغرة، المدة، المشاهدات، وحجم القناة وآخر فيديوهاتها — يقرأها متصفحك مباشرة من YouTube Data API.',
   how3t:'تحصل على قائمة إصلاحات', how3d:'كل بند يقول ما الخطأ، ولماذا يهم، وما الذي يجب تغييره. انسخ القائمة واعمل عليها قبل النشر.',
   checksTitle:'ماذا نفحص',
   c1t:'العنوان والوصف', c1d:'الطول مقابل ما يعرضه يوتيوب فعلًا، واستخدام الكلمات المفتاحية، وعدد الهاشتاغات، والتوقيتات، والروابط، والكتابة بحروف كبيرة، والعناوين المبالغ فيها.',
@@ -102,8 +102,8 @@ ar: {
   q1:'هل يخبرني هذا هل قناتي تربح؟', a1:'لا. كون القناة في برنامج شركاء يوتيوب ليس بيانات عامة. نفحص الشروط والفيديو نفسه، ونريك كم تبعد القناة عن الشروط المعلنة.',
   q2:'هل هذه الدرجة درجة يوتيوب؟', a2:'لا. هذه درجة قائمة الفحص لدينا: مدى مطابقة الفيديو للإرشادات المعلنة. إنها ورقة عمل، لا حكم.',
   q3:'إذا كانت النتيجة خضراء، هل سيربح الفيديو؟', a3:'لا. تعني أن الفحوصات العامة نجحت. يوتيوب ما زال يراجع القناة كلها، وملاءمة الإعلانات تعتمد على السياق الذي لا يقرأه فحص الكلمات.',
-  q4:'ما الشروط الحالية؟', a4:'١٠٠٠ مشترك مع ٤٠٠٠ ساعة مشاهدة عامة في آخر ١٢ شهر، أو ١٠٠٠ مشترك مع ١٠ مليون مشاهدة شورت في آخر ٩٠ يوم. وفي بعض البلدان شريحة أقل للتمويل من الجمهور فقط، لا للإعلانات: ٥٠٠ مشترك مع ٣ نشرات عامة في ٩٠ يوم، و٣٠٠٠ ساعة مشاهدة أو ٣ مليون مشاهدة شورت. القواعد متحقق منها ديسمبر ٢٠٢٦ — أكد دايمًا من صفحات مساعدة يوتيوب الرسمية تحت.',
-  q5:'هل تحفظون الرابط الذي ألصقه؟', a5:'يُقرأ الرابط داخل متصفحك مباشرة من YouTube API العام. تُحفظ النتيجة في متصفحك ست ساعات حتى لا يكلّف التكرار حصة، والملفات التي تُسقطها لا تترك جهازك أصلًا. لا نحتفظ بحسابات ولا بملفات ولا بتاريخ لما تفحصه.',
+  q4:'ما الشروط الحالية؟', a4:'١٠٠٠ مشترك مع ٤٠٠٠ ساعة مشاهدة عامة في آخر ١٢ شهر، أو ١٠٠٠ مشترك مع ١٠ مليون مشاهدة شورت في آخر ٩٠ يوم. وفي بعض البلدان شريحة أقل للتمويل من الجمهور فقط، لا للإعلانات: ٥٠٠ مشترك مع ٣ نشرات عامة في ٩٠ يوم، و٣٠٠٠ ساعة مشاهدة أو ٣ مليون مشاهدة شورت. القواعد متحقق منها ديسمبر ٢٠٢٦ — راجع دائمًا صفحات مساعدة يوتيوب الرسمية، وروابطها في أسفل الصفحة.',
+  q5:'هل تحفظون الرابط الذي ألصقه؟', a5:'لا يُرسل إلينا شيء. BeeScan مجموعة ملفات ثابتة، والفحص يجري داخل متصفحك، وهو يسأل واجهة يوتيوب العامة عن بيانات الفيديو والقناة مباشرة. وتبقى النتيجة في متصفحك ست ساعات حتى لا يستهلك التكرار حصة الواجهة، والملفات التي تسقطها لا تترك جهازك أصلًا. ولا نحتفظ بحسابات ولا بملفات ولا بسجل لما تفحصه.',
   footTag:'فحص مجاني لجاهزية فيديوهات يوتيوب. عربي وإنجليزي.',
   footPrivacy:'الخصوصية', footGuides:'الأدلّة', footAbout:'عن الموقع', footYpp:'شروط برنامج الشركاء', footAfg:'إرشادات المحتوى المناسب للمعلنين',
   footFine:'غير تابع ليوتيوب أو Google ولا معتمد منهما. القواعد متحقق منها ديسمبر ٢٠٢٦.',
@@ -128,8 +128,8 @@ ar: {
   errTitle:'تعذّر إتمام الفحص',
   errBad:'هذا الرابط ليس فيديو يوتيوب. الصق رابط مشاهدة أو شورت أو youtu.be أو embed.',
   errNotFound:'لم يجد يوتيوب فيديو عامًا بهذا المعرّف. قد يكون خاصًا أو محذوفًا أو الرابط خطأ.',
-  errLimit:'انتهى حد الفحص اليومي. جرّب غدًا — الحد يحمي حصة API مشتركة.',
-  errServer:'لم يستطع الفحص الوصول إلى يوتيوب الآن. جرّب بعد دقيقة.',
+  errLimit:'انتهت حصة واجهة يوتيوب المشتركة لهذا اليوم. جرّب غدًا.',
+  errServer:'لم يستطع متصفحك الحصول على رد من واجهة يوتيوب الآن. جرّب بعد دقيقة.',
   errNet:'لم نستطع الوصول إلى الفحص. تأكد من الاتصال وجرّب مرة أخرى.',
   unknown:'غير معلن',
   category:'التصنيف', publishedOn:'نُشر', langSet:'اللغة محددة', audioLang:'لغة الصوت'
@@ -171,7 +171,7 @@ function checkText(code, lang) {
     const nm = POLICY_NAMES[cat] || [cat, cat];
     const idx = lang === 'ar' ? 1 : 0;
     return lang === 'ar'
-      ? ['موضوع يقلل ملاءمة الإعلانات: ' + nm[idx], 'الكلمة دي من موضوعات المعلنين بيبعدوا عنها. وجودها مش حكم — السياق اللي بيقرر، لكن راجعها.', 'شيل الكلمة من العنوان والوصف والكلمات، أو اتأكد إن الفيديو مش هياخد إعلانات محدودة.']
+      ? ['موضوع يقلل ملاءمة الإعلانات: ' + nm[idx], 'هذه الكلمة من الموضوعات التي يتجنبها المعلنون. وجودها ليس حكمًا، فالسياق هو ما يقرر، لكنها تستحق المراجعة.', 'أخرج الكلمة من العنوان والوصف والوسوم، أو توقع إعلانات محدودة على هذا الفيديو.']
       : ['Ad-suitability topic: ' + nm[idx], 'This term sits in a topic advertisers avoid. Finding it is not a verdict — context decides — but it is worth a second look.', 'Keep it out of the title, description and tags, or expect limited ads on this video.'];
   }
   return [code, '', ''];
@@ -215,8 +215,8 @@ async function analyze(raw, opts) {
         if (j.ok) cacheSet(id, j);
       }
     } else {
-      const r = await fetch(API + '?v=' + encodeURIComponent(q));
-      j = await r.json();
+      /* no core script or no key: say so instead of sending the link anywhere */
+      j = { ok: false, error: id ? 'server' : 'bad_url' };
     }
     if (!j.ok) { STATE.error = j.error || 'server'; showError(STATE.error); }
     else {
