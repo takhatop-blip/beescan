@@ -215,7 +215,7 @@ async function analyze(raw, opts) {
     }
     if (!j.ok) { STATE.error = j.error || 'server'; showError(STATE.error); }
     else {
-      STATE.data = j; render(j); wireShare(j);
+      STATE.data = j; render(j); wireShare(j, !!(opts && opts.share));
       track(opts && opts.share ? 'share_open' : 'analyze_link', {
         lang: LANG,
         score: (j.score && j.score.total) || 0,
@@ -236,10 +236,11 @@ function showError(code) {
 
 
 /* ---------- share ---------- */
-function wireShare(d) {
+function wireShare(d, keepClean) {
   const id = d && d.video && d.video.id;
   if (!id) return;
-  try { history.replaceState(null, '', location.pathname + '?v=' + id); } catch (e) {}
+  /* on a shared link the address bar stays clean: the id lives in memory and in the share button */
+  if (!keepClean) { try { history.replaceState(null, '', location.pathname + '?v=' + id); } catch (e) {} }
   const url = location.origin + location.pathname + '?v=' + id;
   const text = t('shareText', { n: (d.score && d.score.total) || 0 });
   const bar = document.createElement('div');
