@@ -61,6 +61,7 @@ en: {
   scanClean:'No flagged terms in the title, description or tags. Context is still judged by YouTube, not by a keyword scan.',
   scanIntro:'These are the topics that put ads at risk. A match is a signal to review, not a verdict — context decides.',
   cached:'Cached result', fresh:'Fresh result',
+  errTitle:'Couldn\u2019t finish the check',
   errBad:'That link does not look like a YouTube video. Paste a watch, Shorts, youtu.be or embed link.',
   errNotFound:'YouTube has no public video with that ID. It may be private, deleted, or the link may be mistyped.',
   errLimit:'The daily analysis limit is reached. Try again tomorrow — the limit protects a shared API quota.',
@@ -119,6 +120,7 @@ ar: {
   scanClean:'لا كلمات مقلقة في العنوان أو الوصف أو الكلمات المفتاحية. السياق ما زال بيد يوتيوب، لا بيد فحص الكلمات.',
   scanIntro:'هذه الموضوعات التي تعرّض الإعلانات للخطر. التطابق إشارة للمراجعة لا حكم، والسياق هو من يقرر.',
   cached:'نتيجة محفوظة', fresh:'نتيجة جديدة',
+  errTitle:'تعذّر إتمام الفحص',
   errBad:'هذا الرابط ليس فيديو يوتيوب. الصق رابط مشاهدة أو شورت أو youtu.be أو embed.',
   errNotFound:'لم يجد يوتيوب فيديو عامًا بهذا المعرّف. قد يكون خاصًا أو محذوفًا أو الرابط خطأ.',
   errLimit:'انتهى حد الفحص اليومي. جرّب غدًا — الحد يحمي حصة API مشتركة.',
@@ -229,7 +231,7 @@ async function analyze(raw, opts) {
 
 function showError(code) {
   const key = code === 'bad_url' ? 'errBad' : code === 'not_found' ? 'errNotFound' : code === 'daily_limit' ? 'errLimit' : code === 'net' ? 'errNet' : 'errServer';
-  $('#result').innerHTML = '<div class="err"><h3>' + esc(t('errServer').split('.')[0]) + '</h3><p>' + esc(t(key)) + '</p></div>';
+  $('#result').innerHTML = '<div class="err"><h3>' + esc(t('errTitle')) + '</h3><p>' + esc(t(key)) + '</p></div>';
 }
 
 
@@ -397,7 +399,7 @@ async function runFile(file) {
   $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' });
   const o = await window.BeeScanLocal.analyzeFile(file);
   if (!o || !o.ok) {
-    $('#result').innerHTML = '<div class="err"><h3>' + esc(t('errServer').split('.')[0]) + '</h3><p>' + esc((window.BeeScanLocal.COPY[LANG] || {}).err || '') + '</p></div>';
+    $('#result').innerHTML = '<div class="err"><h3>' + esc(t('errTitle')) + '</h3><p>' + esc((window.BeeScanLocal.COPY[LANG] || {}).err || '') + '</p></div>';
     return;
   }
   $('#result').innerHTML = window.BeeScanLocal.renderLocal(o, LANG);
