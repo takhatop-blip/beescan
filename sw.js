@@ -1,5 +1,5 @@
 /* BeeScan service worker: fresh code first, cache only as an offline fallback. */
-const CACHE = 'beescan-v3';
+const CACHE = 'beescan-v4';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'checks.js', 'fonts.css', 'manifest.webmanifest', 'privacy.html', 'icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
@@ -26,9 +26,11 @@ self.addEventListener('fetch', (e) => {
   if (url.pathname.includes('/api/')) return;
 
   // Pages and code: try the network first, so a new build is what people actually get.
+  // cache: 'no-store' matters: GitHub Pages serves HTML with a 10-minute max-age, so a plain
+  // fetch() here can hand back the previous build's HTML and its old ?v= tokens.
   if (req.mode === 'navigate' || isCode(url)) {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
