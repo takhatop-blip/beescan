@@ -176,7 +176,7 @@ function applyLang(lang) {
   $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   const ib = $('#installBtn'); if (ib) ib.textContent = t('installApp');
   $('#url').placeholder = lang === 'ar' ? 'https://www.youtube.com/watch?v=…' : 'https://www.youtube.com/watch?v=…';
-  if (STATE.data) render(STATE.data);
+  if (STATE.data) { render(STATE.data); if (typeof wireShare === 'function') wireShare(STATE.data); }
   else if (STATE.error) showError(STATE.error);
 }
 
