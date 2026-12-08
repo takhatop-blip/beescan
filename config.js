@@ -1,2 +1,2 @@
-/* Public, HTTP-referrer-restricted YouTube Data API key. Restricted to this site and the Vercel origin, YouTube Data API v3 only. */
-window.BEESCAN_KEY = "AIzaSyCvxEwXao5YzqCWtcUPKHmS7enThINvwcM";
+/* API key is injected from deployment environment; browser-visible by design. */
+window.BEESCAN_KEY = window.BEESCAN_KEY || (window.BEE_SCAN_ENV && window.BEE_SCAN_ENV.YT_API_KEY) || '';

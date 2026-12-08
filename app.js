@@ -70,7 +70,7 @@ en: {
   errBad:'That link does not look like a YouTube video. Paste a watch, Shorts, youtu.be or embed link.',
   errNotFound:'YouTube has no public video with that ID. It may be private, deleted, or the link may be mistyped.',
   errLimit:'The shared YouTube API quota for today is used up. Try again tomorrow.',
-  errServer:'Your browser could not get an answer from the YouTube Data API just now. Try again in a minute.',
+  errServer:'This site is not configured with a YouTube API key. Please try again later.',
   errNet:'Could not reach the checker. Check your connection and try again.',
   unknown:'Not public',
   category:'Category', publishedOn:'Published', langSet:'Language set', audioLang:'Audio language'
@@ -129,7 +129,7 @@ ar: {
   errBad:'هذا الرابط ليس فيديو يوتيوب. الصق رابط مشاهدة أو شورت أو youtu.be أو embed.',
   errNotFound:'لم يجد يوتيوب فيديو عامًا بهذا المعرّف. قد يكون خاصًا أو محذوفًا أو الرابط خطأ.',
   errLimit:'انتهت حصة واجهة يوتيوب المشتركة لهذا اليوم. جرّب غدًا.',
-  errServer:'لم يستطع متصفحك الحصول على رد من واجهة يوتيوب الآن. جرّب بعد دقيقة.',
+  errServer:'لم يتم إعداد مفتاح واجهة يوتيوب لهذا الموقع. جرّب لاحقًا.',
   errNet:'لم نستطع الوصول إلى الفحص. تأكد من الاتصال وجرّب مرة أخرى.',
   unknown:'غير معلن',
   category:'التصنيف', publishedOn:'نُشر', langSet:'اللغة محددة', audioLang:'لغة الصوت'
