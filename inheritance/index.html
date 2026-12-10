@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الميراث — قانون المواريث المصري 77/1943</title>
+<meta name="description" content="حاسبة ميراث مجانية وفق قانون المواريث المصري رقم 77 لسنة 1943: فروض، تعصيب، عول، رد، وحالات تُحوَّل لمراجعة مختص.">
+<style>
+  :root{
+    --ink:#14161a; --ink-2:#3b4148; --muted:#6b7280; --line:#e5e7eb;
+    --gold:#b8860b; --gold-soft:#fbf3dd; --bg:#faf9f6; --card:#fff;
+    --warn:#8a5a00; --warn-bg:#fff7e6; --stop:#8b1f1f; --stop-bg:#fdf0ef;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;line-height:1.7}
+  header{background:var(--ink);color:#fff;padding:26px 18px 22px}
+  .wrap{max-width:860px;margin:0 auto}
+  header h1{margin:0 0 6px;font-size:1.5rem;letter-spacing:0}
+  header p{margin:0;color:#c9cdd4;font-size:.92rem}
+  .badge{display:inline-block;margin-top:10px;background:rgba(184,134,11,.16);color:#f0c75e;
+    border:1px solid rgba(240,199,94,.35);border-radius:999px;padding:3px 10px;font-size:.78rem}
+  main{padding:22px 18px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+  h2{font-size:1.05rem;margin:0 0 12px;color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px}
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field label{font-size:.86rem;color:var(--ink-2)}
+  .field input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;
+    font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+  .field input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px}
+  button{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:11px 22px;
+    font-size:1rem;font-family:inherit;cursor:pointer}
+  button:hover{background:#000}
+  button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;font-size:.94rem}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}
+  th{background:var(--gold-soft);color:var(--ink);font-weight:600;font-size:.86rem}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .note{margin-top:12px;background:var(--warn-bg);border:1px solid #f0d9a8;color:var(--warn);
+    border-radius:10px;padding:10px 12px;font-size:.9rem}
+  .stop{margin-top:12px;background:var(--stop-bg);border:1px solid #f0c4c0;color:var(--stop);
+    border-radius:10px;padding:12px 14px;font-size:.95rem}
+  .stop b{display:block;margin-bottom:4px}
+  .disclaimer{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px;
+    color:var(--muted);font-size:.85rem}
+  .hidden{display:none}
+  footer{color:var(--muted);font-size:.83rem;padding:0 18px 40px}
+  footer a{color:var(--gold);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .src{font-size:.85rem;color:var(--muted);margin-top:8px}
+  .src a{color:var(--ink-2)}
+  .tests{margin-top:10px;font-size:.85rem}
+  .tests .ok{color:#1f6b3a}
+  .tests .bad{color:var(--stop)}
+  @media (max-width:520px){ .grid{grid-template-columns:1fr 1fr} header h1{font-size:1.25rem} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>حاسبة الميراث — قانون المواريث المصري</h1>
+    <p>فروض وتعصيب وعول ورد وفق القانون 77 لسنة 1943. الحالات الخلافية الأداة بتوقف عندها وتقول «محتاجة مراجعة مختص».</p>
+    <span class="badge" id="testBadge">جاري تشغيل الاختبارات…</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>الورثة</h2>
+    <div class="grid" id="fields"></div>
+    <div class="row">
+      <div class="field" style="max-width:220px">
+        <label for="estate">قيمة التركة (اختياري)</label>
+        <input id="estate" type="number" min="0" step="any" placeholder="مثال: 40000">
+      </div>
+      <button id="calc">احسب الأنصبة</button>
+      <button id="reset" class="ghost">تفريغ</button>
+    </div>
+    <div class="src">أدخل الأعداد بس؛ الوارث المحجوب ما تدخلوش. الجدات المحجوبات بالأم ما تدخلوش.</div>
+  </section>
+
+  <section class="card hidden" id="resultCard">
+    <h2 id="resultTitle">النتيجة</h2>
+    <div id="resultBody"></div>
+    <div class="disclaimer">نتيجة استرشادية — راجع دار الإفتاء أو محامي قبل التوزيع.</div>
+  </section>
+
+  <section class="card">
+    <h2>القواعد اللي الأداة مبنية عليها</h2>
+    <table>
+      <thead><tr><th>القاعدة</th><th>المادة</th></tr></thead>
+      <tbody>
+        <tr><td>الزوج: النصف بلا فرع، الربع معه — الزوجة: الربع بلا فرع، الثمن معه</td><td class="num">11</td></tr>
+        <tr><td>البنت: النصف، الثلثان لاثنتين+، ومع الابن عصبة بالغير — بنت الابن عند عدم البنت</td><td class="num">12، 19</td></tr>
+        <tr><td>الأب والجد: السدس مع الفرع + الباقي تعصيبًا</td><td class="num">9، 21</td></tr>
+        <tr><td>الأم: السدس مع فرع أو اثنين من الإخوة، الثلث بغيرهما، ثلث الباقي مع أحد الزوجين والأب</td><td class="num">14</td></tr>
+        <tr><td>أولاد الأم: السدس للواحد والثلث لاثنين+ بالتساوي</td><td class="num">10</td></tr>
+        <tr><td>الأخوات: النصف والثلثان، وعصبة مع الغير مع البنات</td><td class="num">13، 20</td></tr>
+        <tr><td>الحجب: الأم تحجب الجدة، الابن يحجب ابن الابن، الأخ الشقيق يحجب الأخ لأب…</td><td class="num">23–29</td></tr>
+        <tr><td>العول: زيادة الأنصباء تُقسم بنسبة الفروض</td><td class="num">15</td></tr>
+        <tr><td>الرد: الباقي يرد على غير الزوجين بنسبة فروضهم</td><td class="num">30</td></tr>
+      </tbody>
+    </table>
+    <div class="src">
+      نص القانون: <a href="https://alhasswalawfirm.com/law-library/law-77-1943" rel="nofollow noopener" target="_blank">مكتبة القوانين — قانون 77 لسنة 1943</a> ·
+      <a href="https://manshurat.org/node/12494" rel="nofollow noopener" target="_blank">منشورات قانونية</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>الأداة بتوقف امتى؟</h2>
+    <ul style="margin:0;padding-inline-start:20px;font-size:.94rem;color:var(--ink-2)">
+      <li>الجد مع الإخوة (م22) — مقاسمة أو ثلث الباقي أو سدس، خلاف فقهي.</li>
+      <li>الرد على أحد الزوجين وحده — مفيش وارث نسبي.</li>
+      <li>ذوو الأرحام (م31)، والحمل والمفقود، والوصية والدين.</li>
+      <li>أي حجب مركّب مش مغطّى في القواعد (زي بنت الابن مع البنت).</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="tests" id="testList"></div>
+</footer>
+
+<script src="engine.js"></script>
+<script>
+(function(){
+  var E = window.InheritanceEngine;
+  var GROUPS = [
+    ['الزوجية', ['husband','wives']],
+    ['الفرع', ['sons','daughters','grandsons','granddaughters']],
+    ['الأصول', ['father','mother','grandfather','grandmothers']],
+    ['الإخوة', ['fullBrothers','fullSisters','paternalBrothers','paternalSisters','maternalSiblings']],
+    ['العمومة', ['unclesFull','unclesPaternal']]
+  ];
+
+  var fieldsEl = document.getElementById('fields');
+  GROUPS.forEach(function(g){
+    var h = document.createElement('div');
+    h.style.gridColumn = '1 / -1';
+    h.style.fontSize = '.85rem'; h.style.color = '#6b7280'; h.style.marginTop = '6px';
+    h.textContent = g[0];
+    fieldsEl.appendChild(h);
+    g[1].forEach(function(k){
+      var d = document.createElement('div'); d.className = 'field';
+      var l = document.createElement('label'); l.setAttribute('for','f_'+k); l.textContent = E.LABELS[k];
+      var i = document.createElement('input'); i.id = 'f_'+k; i.type='number'; i.min='0'; i.step='1'; i.value='0'; i.inputMode='numeric';
+      d.appendChild(l); d.appendChild(i); fieldsEl.appendChild(d);
+    });
+  });
+
+  function frac(o){ return o.n + '/' + o.d; }
+  function pct(o){ return (o.n / o.d * 100).toFixed(2).replace(/\.00$/,'') + '%'; }
+  function money(x){ return x.toLocaleString('ar-EG', {maximumFractionDigits:2}); }
+
+  var testsOk = false;
+  var results = E.runTests();
+  var failed = results.filter(function(r){ return !r.pass; });
+  testsOk = failed.length === 0;
+  var badge = document.getElementById('testBadge');
+  badge.textContent = testsOk ? 'الاختبارات: 6/6 ناجحة' : 'الأداة متوقفة: اختبار فشل';
+  badge.style.color = testsOk ? '#f0c75e' : '#ffb4b4';
+  var tl = document.getElementById('testList');
+  tl.innerHTML = results.map(function(r){
+    return '<div class="' + (r.pass ? 'ok' : 'bad') + '">حالة ' + r.id + ': ' + (r.pass ? 'ناجحة' : 'فاشلة — ' + r.problems.join('، ')) +
+      ' <span style="color:#6b7280">(' + r.src + ')</span></div>';
+  }).join('');
+
+  document.getElementById('calc').addEventListener('click', function(){
+    if (!testsOk) { alert('الأداة متوقفة: اختبار من الاختبارات الستة فشل.'); return; }
+    var heirs = {};
+    E.KEYS.forEach(function(k){ heirs[k] = parseInt(document.getElementById('f_'+k).value, 10) || 0; });
+    var estate = parseFloat(document.getElementById('estate').value);
+    var r = E.compute(heirs);
+    var card = document.getElementById('resultCard');
+    var body = document.getElementById('resultBody');
+    var title = document.getElementById('resultTitle');
+    card.classList.remove('hidden');
+    if (r.status === 'refuse') {
+      title.textContent = 'الحالة دي محتاجة مراجعة مختص';
+      body.innerHTML = '<div class="stop"><b>الأداة وقفت عند الحالة دي</b>' + r.reason + '</div>';
+      return;
+    }
+    title.textContent = 'الأنصبة';
+    var html = '<table><thead><tr><th>الوارث</th><th>العدد</th><th>نصيب الفرد</th><th>النسبة</th><th>إجمالي المجموعة</th>' +
+      (estate > 0 ? '<th>المبلغ</th>' : '') + '</tr></thead><tbody>';
+    r.shares.forEach(function(o){
+      html += '<tr><td>' + o.label + '<div style="font-size:.78rem;color:#6b7280">' + o.kind + '</div></td>' +
+        '<td class="num">' + o.count + '</td>' +
+        '<td class="num">' + frac(o.share) + '</td>' +
+        '<td class="num">' + pct(o.share) + '</td>' +
+        '<td class="num">' + frac(o.total) + '</td>' +
+        (estate > 0 ? '<td class="num">' + money(o.share.n / o.share.d * estate) + '</td>' : '') +
+        '</tr>';
+    });
+    html += '</tbody></table>';
+    if (r.awl) html += '<div class="note">' + r.awlNote + '</div>';
+    if (r.radd) html += '<div class="note">اتطبّق الرد (م30): الباقي اتوزّع على غير الزوجين بنسبة فروضهم.</div>';
+    body.innerHTML = html;
+    card.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    E.KEYS.forEach(function(k){ document.getElementById('f_'+k).value = '0'; });
+    document.getElementById('estate').value = '';
+    document.getElementById('resultCard').classList.add('hidden');
+  });
+})();
+</script>
+</body>
+</html>
