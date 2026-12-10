@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة المعاش — قانون التأمينات المصرية 148/2019 (أرقام 2026)</title>
+<meta name="description" content="حاسبة معاش مجانية وفق قانون التأمينات الاجتماعية والمعاشات 148/2019: أجر التسوية، مدة الاشتراك، معامل السن، وأرقام الهيئة القومية للتأمين الاجتماعي لعام 2026.">
+<style>
+  :root{
+    --ink:#14161a; --ink-2:#3b4148; --muted:#6b7280; --line:#e5e7eb;
+    --gold:#b8860b; --gold-soft:#fbf3dd; --bg:#faf9f6; --card:#fff;
+    --warn:#8a5a00; --warn-bg:#fff7e6; --stop:#8b1f1f; --stop-bg:#fdf0ef;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;line-height:1.7}
+  header{background:var(--ink);color:#fff;padding:26px 18px 22px}
+  .wrap{max-width:860px;margin:0 auto}
+  header h1{margin:0 0 6px;font-size:1.5rem}
+  header p{margin:0;color:#c9cdd4;font-size:.92rem}
+  .badge{display:inline-block;margin-top:10px;background:rgba(184,134,11,.16);color:#f0c75e;border:1px solid rgba(240,199,94,.35);border-radius:999px;padding:3px 10px;font-size:.78rem}
+  main{padding:22px 18px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+  h2{font-size:1.05rem;margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field label{font-size:.86rem;color:var(--ink-2)}
+  .field input,.field select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+  .field input:focus,.field select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+  .hint{font-size:.78rem;color:var(--muted)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px}
+  button{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:1rem;font-family:inherit;cursor:pointer}
+  button:hover{background:#000}
+  button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .big{font-size:2rem;font-weight:700;color:var(--ink)}
+  .big small{font-size:.9rem;font-weight:400;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+  th{background:var(--gold-soft);font-weight:600;font-size:.85rem}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  a{color:var(--gold)}
+  .note{margin-top:12px;background:var(--warn-bg);border:1px solid #f0d9a8;color:var(--warn);border-radius:10px;padding:10px 12px;font-size:.9rem}
+  .stop{margin-top:12px;background:var(--stop-bg);border:1px solid #f0c4c0;color:var(--stop);border-radius:10px;padding:12px 14px;font-size:.95rem}
+  .disclaimer{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px;color:var(--muted);font-size:.85rem}
+  .hidden{display:none}
+  .src{font-size:.82rem;color:var(--muted);margin-top:6px}
+  .tests{margin-top:10px;font-size:.85rem}
+  .tests .ok{color:#1f6b3a}
+  .tests .bad{color:var(--stop)}
+  footer{color:var(--muted);font-size:.83rem;padding:0 18px 40px}
+  @media (max-width:520px){ .grid{grid-template-columns:1fr 1fr} header h1{font-size:1.2rem} .big{font-size:1.6rem} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>حاسبة المعاش — قانون التأمينات 148/2019</h1>
+    <p>أجر التسوية ومدة الاشتراك ومعامل السن، بأرقام الهيئة القومية للتأمين الاجتماعي السارية في 2026.</p>
+    <span class="badge" id="testBadge">جاري تشغيل الاختبارات…</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>بياناتك</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="wage">أجر التسوية (متوسط الأجور الشهرية)</label>
+        <input id="wage" type="number" min="0" step="any" placeholder="مثال: 12000">
+        <span class="hint">المتوسط الشهري للأجور اللي اتدفعت عليها الاشتراكات (م22).</span>
+      </div>
+      <div class="field">
+        <label for="years">سنوات الاشتراك</label>
+        <input id="years" type="number" min="0" step="0.5" placeholder="مثال: 35">
+        <span class="hint">180 شهر (15 سنة) على الأقل لمعاش الشيخوخة.</span>
+      </div>
+      <div class="field">
+        <label for="age">سن التقاعد</label>
+        <select id="age">
+          <option value="60" selected>60 سنة (سن الشيخوخة)</option>
+          <option value="58">58 سنة</option>
+          <option value="55">55 سنة</option>
+        </select>
+        <span class="hint">المعامل الموثق: 45 عند 60 · 50 عند 58 · 60 عند 55.</span>
+      </div>
+    </div>
+    <div class="row">
+      <button id="calc">احسب المعاش</button>
+      <button id="reset" class="ghost">تفريغ</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="resultCard">
+    <h2 id="resultTitle">النتيجة</h2>
+    <div id="resultBody"></div>
+    <div class="disclaimer">نتيجة استرشادية — الرقم النهائي من الهيئة القومية للتأمين الاجتماعي.</div>
+  </section>
+
+  <section class="card">
+    <h2>المعادلة والأرقام — كل رقم بمصدره</h2>
+    <table>
+      <thead><tr><th>البند</th><th>الرقم/القاعدة</th><th>المصدر</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>معادلة المعاش</td>
+          <td>أجر التسوية × (مدة الاشتراك بالشهور ÷ 12) ÷ المعامل</td>
+          <td><a href="https://npiegypt.com/ar/articles/social-insurance/pension-settlement-end-of-service-insurance-egypt" rel="nofollow noopener" target="_blank">م24 + اللائحة م105</a></td>
+        </tr>
+        <tr>
+          <td>المعامل حسب السن</td>
+          <td>60 عند 55 · 50 عند 58 · 45 عند 60</td>
+          <td><a href="https://npiegypt.com/ar/articles/social-insurance/retirement-age-early-pension-egypt" rel="nofollow noopener" target="_blank">الجدول 5 — م24</a></td>
+        </tr>
+        <tr>
+          <td>سن الشيخوخة</td>
+          <td>60 سنة للعاملين لدى الغير في 2026</td>
+          <td><a href="https://npiegypt.com/ar/articles/social-insurance/retirement-age-early-pension-egypt" rel="nofollow noopener" target="_blank">م1/10 و م41</a></td>
+        </tr>
+        <tr>
+          <td>حدود أجر الاشتراك 2026</td>
+          <td>أدنى 2,700 · أقصى 16,700 جنيه</td>
+          <td><a href="https://www.nosi.gov.eg/ar/News/Pages/2025-11-30.aspx" rel="nofollow noopener" target="_blank">إعلان الهيئة 30/11/2025</a></td>
+        </tr>
+        <tr>
+          <td>أرضية المعاش 2026</td>
+          <td>1,755 جنيه (65% من الحد الأدنى لأجر الاشتراك)</td>
+          <td><a href="https://www.nosi.gov.eg/ar/News/Pages/2025-11-30.aspx" rel="nofollow noopener" target="_blank">إعلان الهيئة 30/11/2025</a></td>
+        </tr>
+        <tr>
+          <td>سقف المعاش 2026</td>
+          <td>13,360 جنيه (80% من الحد الأقصى لأجر الاشتراك)</td>
+          <td><a href="https://www.nosi.gov.eg/ar/News/Pages/2025-11-30.aspx" rel="nofollow noopener" target="_blank">إعلان الهيئة 30/11/2025</a></td>
+        </tr>
+        <tr>
+          <td>مدة الاشتراك</td>
+          <td>180 شهر فعلي لمعاش الشيخوخة</td>
+          <td><a href="https://npiegypt.com/ar/articles/social-insurance/retirement-age-early-pension-egypt" rel="nofollow noopener" target="_blank">م21/1 + اللائحة م102</a></td>
+        </tr>
+        <tr>
+          <td>المعاش المبكر</td>
+          <td>300 شهر فعلي من 1/1/2025 + معاش لا يقل عن 50% من أجر التسوية</td>
+          <td><a href="https://npiegypt.com/ar/articles/social-insurance/retirement-age-early-pension-egypt" rel="nofollow noopener" target="_blank">م21/6</a></td>
+        </tr>
+        <tr>
+          <td>تعويض الدفعة الواحدة</td>
+          <td>15% من الأجر السنوي عن كل سنة اشتراك</td>
+          <td><a href="https://npiegypt.com/ar/articles/social-insurance/pension-settlement-end-of-service-insurance-egypt" rel="nofollow noopener" target="_blank">م26</a></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note">
+      الحدود هتترفع من 1 يناير 2027 لـ3,200 و19,300 جنيه (أرضية 2,080 وسقف 15,440). الحاسبة دي بتستخدم أرقام 2026 السارية دلوقتي.
+    </div>
+    <div class="src">
+      نص القانون: <a href="https://www.nosi.gov.eg/ar/Lists/NOSILibrary/2-12-2019%20%D9%83%D8%AA%D8%A7%D8%A8%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF.pdf" rel="nofollow noopener" target="_blank">كتاب القانون على موقع الهيئة</a> ·
+      آخر تعديل راجعناه: <a href="https://lawyeregypt.net/%d9%82%d8%a7%d9%86%d9%88%d9%86-%d8%b1%d9%82%d9%85-11-%d9%84%d8%b3%d9%86%d8%a9-2026-%d8%a8%d8%aa%d8%b9%d8%af%d9%8a%d9%84-%d8%a8%d8%b9%d8%b6-%d8%a3%d8%ad%d9%83%d8%a7%d9%85-%d9%82%d8%a7%d9%86%d9%88%d9%86/" rel="nofollow noopener" target="_blank">قانون 11 لسنة 2026 (م111 — قسط الخزانة)</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>الأداة بتوقف امتى؟</h2>
+    <ul style="margin:0;padding-inline-start:20px;font-size:.94rem;color:var(--ink-2)">
+      <li>سن غير 55 و58 و60 — المعامل مش موثق عندنا.</li>
+      <li>معاش مبكر بأقل من 300 شهر اشتراك فعلي، أو بمعاش أقل من 50% من أجر التسوية.</li>
+      <li>أصحاب الأعمال والعمالة غير المنتظمة (سنهم 65 وطريقة حسابهم مختلفة).</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>أداة تانية من نفس العائلة</h2>
+    <p style="margin:0;font-size:.95rem">
+      <a href="../inheritance/">حاسبة الميراث — قانون المواريث المصري 77/1943</a>:
+      فروض وتعصيب وعول ورد، والورثة المحجوبين بسبب كل واحد فيهم.
+    </p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="tests" id="testList"></div>
+</footer>
+
+<script src="engine.js"></script>
+<script>
+(function(){
+  var E = window.PensionEngine;
+  var results = E.runTests();
+  var failed = results.filter(function(r){ return !r.pass; });
+  var ok = failed.length === 0;
+  var badge = document.getElementById('testBadge');
+  badge.textContent = ok ? ('الاختبارات: ' + results.length + '/' + results.length + ' ناجحة') : 'الأداة متوقفة: اختبار فشل';
+  badge.style.color = ok ? '#f0c75e' : '#ffb4b4';
+  document.getElementById('testList').innerHTML = results.map(function(r){
+    return '<div class="' + (r.pass ? 'ok' : 'bad') + '">اختبار ' + r.id + ': ' + r.desc + ' — ' + (r.pass ? 'ناجح' : 'فاشل: ' + r.problems.join('، ')) +
+      ' <span style="color:#6b7280">(' + r.src + ')</span></div>';
+  }).join('');
+
+  function money(x){ return Math.round(x).toLocaleString('ar-EG'); }
+
+  document.getElementById('calc').addEventListener('click', function(){
+    if (!ok) { alert('الأداة متوقفة: اختبار من الاختبارات فشل.'); return; }
+    var r = E.compute({
+      wage: document.getElementById('wage').value,
+      years: document.getElementById('years').value,
+      age: document.getElementById('age').value
+    });
+    var card = document.getElementById('resultCard');
+    var body = document.getElementById('resultBody');
+    var title = document.getElementById('resultTitle');
+    card.classList.remove('hidden');
+    if (r.status === 'refuse') {
+      title.textContent = 'الحالة دي محتاجة مراجعة الهيئة';
+      body.innerHTML = '<div class="stop"><b>الأداة وقفت عند الحالة دي</b>' + r.reason + '</div>';
+      return;
+    }
+    title.textContent = 'المعاش التقديري';
+    var html = '<div class="big">' + money(r.pension) + ' <small>جنيه في الشهر</small></div>' +
+      '<div class="src">' + r.pctOfWage.toFixed(1) + '% من أجر التسوية · المعامل المستخدم ' + r.factor + ' لسن ' + document.getElementById('age').value +
+      ' · مدة الاشتراك ' + r.months + ' شهر</div>';
+    if (r.notes.length) {
+      html += r.notes.map(function(n){ return '<div class="note">' + n + '</div>'; }).join('');
+    }
+    body.innerHTML = html;
+    card.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    document.getElementById('wage').value = '';
+    document.getElementById('years').value = '';
+    document.getElementById('age').value = '60';
+    document.getElementById('resultCard').classList.add('hidden');
+  });
+})();
+</script>
+</body>
+</html>
