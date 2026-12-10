@@ -108,7 +108,8 @@
     { id: 2, m: { width:1920, height:1080, bytes:900000, brightness:120, contrast:55, cornerBusy:0.05, type:'image/jpeg' }, expect:'warn', why:'16:9 بس مش 1280×720' },
     { id: 3, m: { width:1000, height:1000, bytes:900000, brightness:120, contrast:55, cornerBusy:0.05, type:'image/jpeg' }, expect:'fail', why:'مربع مش 16:9' },
     { id: 4, m: { width:1280, height:720, bytes:3000000, brightness:120, contrast:55, cornerBusy:0.05, type:'image/jpeg' }, expect:'fail', why:'أكبر من 2 ميجا' },
-    { id: 5, m: { width:1280, height:720, bytes:900000, brightness:35, contrast:15, cornerBusy:0.4, type:'image/jpeg' }, expect:'warn', why:'غامق ومسطح والركن مزحوم' }
+    { id: 5, m: { width:1280, height:720, bytes:900000, brightness:35, contrast:32, cornerBusy:0.4, type:'image/jpeg' }, expect:'warn', why:'غامق والركن مزحوم' },
+    { id: 6, m: { width:1280, height:720, bytes:900000, brightness:120, contrast:15, cornerBusy:0.05, type:'image/jpeg' }, expect:'fail', why:'تباين ضعيف جدًا' }
   ];
   function runTests(){
     return CASES.map(function(c){
