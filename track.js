@@ -4,6 +4,7 @@
   var s = document.currentScript;
   var key = s && s.getAttribute("data-key");
   var doneSel = (s && s.getAttribute("data-done")) || "";
+  var onSel = (s && s.getAttribute("data-on")) || "";
   var minLen = parseInt((s && s.getAttribute("data-min")) || "40", 10);
   function hit(k) {
     try {
@@ -16,6 +17,7 @@
   hit(key + "-visit");
   if (!doneSel) return;
   var fired = false;
+  var initial = null;
   function check() {
     if (fired) return;
     var el = document.querySelector(doneSel);
@@ -31,6 +33,23 @@
   function start() {
     var el = document.querySelector(doneSel);
     if (!el) return;
+    initial = (el.innerText || el.textContent || "").trim();
+    if (onSel) {
+      /* نتيجة بتظهر بعد ضغطة زرار: نعدّ بس لو النص اتغيّر فعلًا */
+      var btn = document.querySelector(onSel);
+      if (btn) {
+        btn.addEventListener("click", function () {
+          setTimeout(function () {
+            var now = (el.innerText || el.textContent || "").trim();
+            if (!fired && now !== initial) {
+              fired = true;
+              hit(key + "-complete");
+            }
+          }, 700);
+        });
+      }
+      return;
+    }
     mo = new MutationObserver(check);
     mo.observe(el, { childList: true, subtree: true, characterData: true });
     check();
