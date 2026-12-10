@@ -144,13 +144,9 @@
     return fetch(u.toString(), { headers: { accept: 'application/json' } }).then(function (r) {
       if (!r.ok) {
         return r.text().then(function (t) {
-          var msg = 'http_' + r.status, reasons = [];
-          try {
-            var e = JSON.parse(t).error || {};
-            if (e.message) msg = e.message;
-            reasons = (e.errors || []).concat(e.details || []).map(function (x) { return x.reason; });
-          } catch (e) {}
-          var err = new Error(msg); err.status = r.status; err.reasons = reasons; throw err;
+          var msg = 'http_' + r.status;
+          try { var j = JSON.parse(t); if (j.error && j.error.message) msg = j.error.message; } catch (e) {}
+          var err = new Error(msg); err.status = r.status; throw err;
         });
       }
       return r.json();

@@ -69,9 +69,7 @@ en: {
   errTitle:'Couldn\u2019t finish the check',
   errBad:'That link does not look like a YouTube video. Paste a watch, Shorts, youtu.be or embed link.',
   errNotFound:'YouTube has no public video with that ID. It may be private, deleted, or the link may be mistyped.',
-  errLimit:'YouTube’s daily allowance for checking links is used up. Try the link again tomorrow, or check an MP4 on this page now. File checks don’t use that allowance.',
-  errBusy:'YouTube is limiting requests right now. Try the link again later, or check an MP4 now.',
-  errApi:'YouTube didn’t return the data needed for the link check. Try again later, or check an MP4 now.',
+  errLimit:'The shared YouTube API quota for today is used up. Try again tomorrow.',
   errServer:'This site is not configured with a YouTube API key. Please try again later.',
   errNet:'Could not reach the checker. Check your connection and try again.',
   unknown:'Not public',
@@ -130,9 +128,7 @@ ar: {
   errTitle:'تعذّر إتمام الفحص',
   errBad:'هذا الرابط ليس فيديو يوتيوب. الصق رابط مشاهدة أو شورت أو youtu.be أو embed.',
   errNotFound:'لم يجد يوتيوب فيديو عامًا بهذا المعرّف. قد يكون خاصًا أو محذوفًا أو الرابط خطأ.',
-  errLimit:'حصة فحص روابط يوتيوب خلصت النهارده. جرّب اللينك بكرة، أو اختار ملف MP4 من جهازك للفحص دلوقتي. فحص الملفات مش بيستخدم الحصة.',
-  errBusy:'يوتيوب موقّف الطلبات مؤقتًا. جرّب اللينك بعد شوية، أو افحص ملف MP4 دلوقتي.',
-  errApi:'يوتيوب مارجّعش البيانات اللازمة لفحص اللينك. جرّب بعد شوية، أو افحص ملف MP4 دلوقتي.',
+  errLimit:'انتهت حصة واجهة يوتيوب المشتركة لهذا اليوم. جرّب غدًا.',
   errServer:'لم يتم إعداد مفتاح واجهة يوتيوب لهذا الموقع. جرّب لاحقًا.',
   errNet:'لم نستطع الوصول إلى الفحص. تأكد من الاتصال وجرّب مرة أخرى.',
   unknown:'غير معلن',
@@ -239,20 +235,15 @@ async function analyze(raw, opts) {
       });
     }
   } catch (e) {
-    const reasons = (e && e.reasons) || [];
-    STATE.error = reasons.some(x => /^(quotaExceeded|dailyLimitExceeded|dailyLimitExceededUnreg)$/i.test(x)) ? 'daily_limit'
-      : (e && e.status === 429) || reasons.some(x => /^(rateLimitExceeded|userRateLimitExceeded|RATE_LIMIT_EXCEEDED)$/i.test(x)) ? 'api_busy'
-      : e && e.status ? 'api_error' : 'net';
-    showError(STATE.error);
+    STATE.error = 'net'; showError('net');
   } finally {
     STATE.busy = false; $('#submitBtn').disabled = false;
   }
 }
 
 function showError(code) {
-  const titles = {daily_limit: LANG === 'ar' ? 'حصة فحص لينكات يوتيوب خلصت' : 'Daily YouTube link limit reached', api_busy: LANG === 'ar' ? 'يوتيوب موقّف الطلبات مؤقتًا' : 'YouTube is limiting requests'};
-  const key = ({bad_url:'errBad',not_found:'errNotFound',daily_limit:'errLimit',api_busy:'errBusy',api_error:'errApi',net:'errNet'})[code] || 'errServer';
-  $('#result').innerHTML = '<div class="err"><h3>' + esc(titles[code] || t('errTitle')) + '</h3><p>' + esc(t(key)) + '</p></div>';
+  const key = code === 'bad_url' ? 'errBad' : code === 'not_found' ? 'errNotFound' : code === 'daily_limit' ? 'errLimit' : code === 'net' ? 'errNet' : 'errServer';
+  $('#result').innerHTML = '<div class="err"><h3>' + esc(t('errTitle')) + '</h3><p>' + esc(t(key)) + '</p></div>';
 }
 
 
