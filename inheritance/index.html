@@ -185,7 +185,7 @@
     }
     title.textContent = 'الأنصبة';
     var html = '<table><thead><tr><th>الوارث</th><th>العدد</th><th>نصيب الفرد</th><th>النسبة</th><th>إجمالي المجموعة</th>' +
-      (estate > 0 ? '<th>المبلغ</th>' : '') + '</tr></thead><tbody>';
+      (estate > 0 ? '<th>المبلغ للفرد</th>' : '') + '</tr></thead><tbody>';
     r.shares.forEach(function(o){
       html += '<tr><td>' + o.label + '<div style="font-size:.78rem;color:#6b7280">' + o.kind + '</div></td>' +
         '<td class="num">' + o.count + '</td>' +
