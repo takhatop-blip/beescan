@@ -1,6 +1,6 @@
 /* BeeScan front end — bilingual, static. The check runs in the browser against the public
    YouTube Data API: no request of ours carries the link, and there is no analysis endpoint. */
-const KEY = window.BEESCAN_KEY || '';
+
 const TTL = 24 * 3600 * 1000;
 /* Bump CACHE_V whenever a verdict code or its copy changes: a cached result carries the codes
    the old build produced, so without this two videos with the same tag count can show opposite
@@ -18,33 +18,33 @@ function track(name, params){
 const I18N = {
 en: {
   eyebrow:'Free · Bilingual · No account needed',
-  h1:'Is your video ready to earn?',
-  lede:'Paste a YouTube link. We read what YouTube makes public about the video and its channel, check it against the monetization and advertiser-friendly rules, and tell you in plain words what to fix — title, description, tags, thumbnail, captions, channel progress.',
+  h1:"Check your video before you post",
+  lede:"Paste a public YouTube link to preview its title, channel and thumbnail without a YouTube Data API key. Or select an MP4 to check the file on your device.",
   analyze:'Check video', sampleLabel:'Try one:',sample1:'A tech review',sample2:'A cooking video',fileBtn:'Choose a file',share:'Share result',shareCopied:'Link copied',shareText:'{n}/100 on BeeScan — is this video ready to earn?',fileHint:'or drop a video or audio file here — analysed on your device, never uploaded',
   honesty:'Watch time, retention and revenue are private to the channel owner. We never guess them — anything only you can see, we say so.',
   howTitle:'How it works',
   how1t:'Paste the link', how1d:'A full URL, a Shorts link, a youtu.be link, or the 11-character video ID.',
-  how2t:'We read the public data', how2d:'Title, description, tags, category, language, captions flag, thumbnail resolution, duration, views, and the channel\u2019s size and recent uploads — read straight from the YouTube Data API by your own browser.',
+  how2t:"Read the preview or the file", how2d:"Link: title, channel and thumbnail if available. File: duration, dimensions and audio where your browser can read it.",
   how3t:'You get a fix list', how3d:'Each item says what is wrong, why it matters, and what to change. Copy the list into your notes and work through it before you publish.',
   checksTitle:'What we check',
-  c1t:'Title and description', c1d:'Length against what YouTube actually displays, keyword use, hashtag count, chapter timestamps, links, all-caps and clickbait wording.',
-  c2t:'Tags and category', c2d:'Tag count and the 500-character limit, duplicates, and whether a category and language are set.',
-  c3t:'Thumbnail and captions', c3d:'Whether a max-resolution thumbnail exists, and whether captions are published at all.',
-  c4t:'Advertiser-friendly risk', c4d:'A keyword scan of the title, description and tags against the fourteen topics advertisers avoid — profanity, violence, adult content, drugs, firearms, gambling, medical claims, dishonest behaviour and more.',
-  c5t:'Channel progress', c5d:'Subscribers against the 1,000 threshold, uploads in the last 90 days, publishing pace, and how recent videos are doing on views.',
-  c6t:'Technical basics', c6d:'Duration and format (Shorts or long-form), HD or SD, embeddable, region blocks, and the made-for-kids setting.',
+  c1t:"Title", c1d:"Check title length and hashtags that appear in the title.",
+  c2t:"Channel", c2d:"Show the channel name returned by YouTube.",
+  c3t:"Thumbnail", c3d:"Show the preview image if YouTube provides it. Its size is not video resolution.",
+  c4t:"File dimensions", c4d:"Check the dimensions and aspect ratio of the file you select.",
+  c5t:"Audio", c5d:"Check audio levels if the browser can decode the file.",
+  c6t:"What the link cannot show", c6d:"The preview does not inspect video playback or provide description, studio tags or engagement numbers.",
   limitsTitle:'What we cannot see — and will not invent',
   lim1:'Watch time and average view duration', lim2:'Audience retention and impressions click-through rate',
   lim3:'Traffic sources, returning viewers, subscriber growth', lim4:'Revenue, RPM and the ad types served on the video',
   lim5:'Community Guidelines strikes and any private monetization decision',
   limNote:'Those live in YouTube Studio and are visible only to the channel owner. A tool that shows you a number for them from a public link is making it up. Open Studio → Analytics for the real thing, and treat this page as the checklist you work through before you publish.',
-  limNote2:'Monetization is decided by YouTube, not by this page. We check the public rules and the public data; the final call is theirs.',
+  limNote2:"This check does not predict earnings or decide whether a video can be monetized.",
   faqTitle:'Questions',
-  q1:'Does this tell me if my channel is monetized?', a1:'No. Whether a channel is in the YouTube Partner Program is not public data. We check the thresholds and the video itself, and show you how far the channel is from the published requirements.',
-  q2:'Is the score YouTube\u2019s score?', a2:'No. It is our checklist score: how much of the published guidance this video already satisfies. It is a work order, not a verdict.',
-  q3:'Does a green result mean the video will earn?', a3:'No. It means the public checks pass. YouTube still reviews the whole channel, and ad suitability depends on context a keyword scan cannot read.',
+  q1:'Does this tell me if my channel is monetized?', a1:"No. The preview does not check monetization or Partner Program eligibility.",
+  q2:"Does the link check give a score?", a2:"No. We report only the title checks we could run.",
+  q3:"What if the preview will not open?", a3:"Try another public YouTube link that allows embedding, or check a video file locally instead.",
   q4:'What are the current thresholds?', a4:'1,000 subscribers with 4,000 public watch hours in the last 12 months, or 1,000 subscribers with 10 million Shorts views in the last 90 days. In some countries there is also a lower tier for fan funding only, not ads: 500 subscribers with 3 public uploads in 90 days, plus 3,000 watch hours or 3 million Shorts views. Rules checked December 2026 — always confirm in YouTube\u2019s own help pages, linked below.',
-  q5:'Do you store my link?', a5:'Nothing is sent to us. BeeScan is a set of static files, and the check runs in your browser, which asks the public YouTube Data API for the video and channel data directly. The result is kept in your own browser for six hours, so a repeat check costs no API quota, and files you drop never leave your device. We keep no accounts, no profiles and no record of what you looked up.',
+  q5:'Do you store my link?', a5:"Your browser asks YouTube for a preview using the video ID. A file you select is read locally and is not uploaded.",
   footTag:'A free readiness check for YouTube creators. Arabic and English.',
   footPrivacy:'Privacy', footGuides:'Guides', footAbout:'About', footYpp:'YouTube Partner Program rules', footAfg:'Advertiser-friendly guidelines',
   footFine:'Not affiliated with, endorsed by, or operated by YouTube or Google. Rules checked December 2026.',
@@ -77,33 +77,33 @@ en: {
 },
 ar: {
   eyebrow:'مجاني · بلغتين · بدون حساب',
-  h1:'هل فيديوك جاهز للربح؟',
-  lede:'الصق رابط فيديو يوتيوب. نقرأ ما يعلنه يوتيوب عن الفيديو والقناة، ونقارنه بقواعد تحقيق الربح وقواعد المحتوى المناسب للمعلنين، ونقول لك بكلمات واضحة ما الذي يجب إصلاحه: العنوان، والوصف، والكلمات المفتاحية، والصورة المصغرة، والترجمة، وحالة القناة.',
+  h1:"افحص فيديوك قبل النشر",
+  lede:"حط لينك يوتيوب عام لمعاينة العنوان والقناة والصورة المصغرة من غير ما تستهلك حصة يوتيوب. أو اختار ملف MP4 لفحصه على جهازك.",
   analyze:'افحص الفيديو', sampleLabel:'جرّب مثالًا:',sample1:'مراجعة تقنية',sample2:'فيديو طبخ',fileBtn:'اختر ملفًا',share:'شارك النتيجة',shareCopied:'تم نسخ الرابط',shareText:'{n}/١٠٠ على BeeScan — هل هذا الفيديو جاهز للربح؟',fileHint:'أو أفلت ملف فيديو أو صوت هنا — التحليل على جهازك، والملف لا يُرفع',
   honesty:'وقت المشاهدة والاحتفاظ والأرباح معلومات يراها صاحب القناة وحده. لا نخمّنها، وأي شيء تراه أنت وحدك نقول لك إنه كذلك.',
   howTitle:'كيف يعمل',
   how1t:'الصق الرابط', how1d:'رابط كامل، أو رابط شورت، أو youtu.be، أو معرّف الفيديو المكوّن من ١١ حرفًا.',
-  how2t:'نقرأ البيانات العامة', how2d:'العنوان، الوصف، الكلمات المفتاحية، التصنيف، اللغة، وجود ترجمة، دقة الصورة المصغرة، المدة، المشاهدات، وحجم القناة وآخر فيديوهاتها — يقرأها متصفحك مباشرة من YouTube Data API.',
+  how2t:"معاينة اللينك أو قراءة الملف", how2d:"اللينك بيعرض العنوان والقناة والصورة المصغرة لو متاحة. الملف بيكشف المدة والدقة والصوت لو المتصفح يقدر يقراه.",
   how3t:'تحصل على قائمة إصلاحات', how3d:'كل بند يقول ما الخطأ، ولماذا يهم، وما الذي يجب تغييره. انسخ القائمة واعمل عليها قبل النشر.',
   checksTitle:'ماذا نفحص',
-  c1t:'العنوان والوصف', c1d:'الطول مقابل ما يعرضه يوتيوب فعلًا، واستخدام الكلمات المفتاحية، وعدد الهاشتاغات، والتوقيتات، والروابط، والكتابة بحروف كبيرة، والعناوين المبالغ فيها.',
-  c2t:'الكلمات المفتاحية والتصنيف', c2d:'عدد الكلمات وحد الـ٥٠٠ حرف، والتكرار، وهل التصنيف واللغة محددان.',
-  c3t:'الصورة المصغرة والترجمة', c3d:'هل توجد صورة بأعلى دقة، وهل توجد ترجمة منشورة أصلًا.',
-  c4t:'مخاطر ملاءمة الإعلانات', c4d:'فحص كلمات العنوان والوصف والكلمات المفتاحية مقابل الموضوعات التي يبتعد عنها المعلنون — الألفاظ النابية، والعنف، والمحتوى للبالغين، والمخدرات، والأسلحة، والقمار، والادعاءات الطبية، والسلوك غير الأمين وغيرها.',
-  c5t:'تقدم القناة', c5d:'المشتركون مقابل حد الألف، وعدد الفيديوهات في آخر ٩٠ يومًا، وانتظام النشر، وأداء أحدث الفيديوهات في المشاهدات.',
-  c6t:'الأساسيات التقنية', c6d:'المدة والشكل (شورت أو طويل)، والدقة HD أو SD، وإمكانية التضمين، والحجب الجغرافي، وإعداد المحتوى للأطفال.',
+  c1t:"العنوان", c1d:"نفحص طول العنوان والهاشتاجات اللي مكتوبة فيه.",
+  c2t:"القناة", c2d:"نعرض اسم القناة اللي رجّعه يوتيوب.",
+  c3t:"الصورة المصغرة", c3d:"نعرض صورة المعاينة لو يوتيوب رجّعها. مقاسها مش دقة الفيديو.",
+  c4t:"مقاس الملف", c4d:"نفحص دقة وأبعاد الملف اللي بتختاره.",
+  c5t:"الصوت", c5d:"نفحص مستويات الصوت لو المتصفح يقدر يقراها.",
+  c6t:"اللي اللينك ما بيوضحوش", c6d:"المعاينة مش بتفحص تشغيل الفيديو ومش بتجيب الوصف أو وسوم الاستوديو أو أرقام التفاعل.",
   limitsTitle:'ما لا نراه — ولا نخترعه',
   lim1:'وقت المشاهدة ومتوسط مدة المشاهدة', lim2:'الاحتفاظ بالجمهور ونسبة النقر إلى الظهور',
   lim3:'مصادر الزيارات، والمشاهدون العائدون، ونمو المشتركين', lim4:'الأرباح وRPM وأنواع الإعلانات على الفيديو',
   lim5:'تحذيرات إرشادات المجتمع وأي قرار تحقيق ربح خاص',
   limNote:'هذه المعلومات في YouTube Studio وظاهرة لصاحب القناة وحده. أي أداة تعطيك رقمًا لها من رابط عام فإنها تخترعه. افتح Studio ← Analytics للحقيقة، واعتبر هذه الصفحة قائمة عمل قبل النشر.',
-  limNote2:'يوتيوب هو من يقرر تحقيق الربح، لا هذه الصفحة. نحن نفحص القواعد المعلنة والبيانات العامة، والقرار النهائي لهم.',
+  limNote2:"الفحص ده ما بيتنبأش بالأرباح وما بيحددش أهلية الفيديو للربح.",
   faqTitle:'أسئلة',
-  q1:'هل يخبرني هذا هل قناتي تربح؟', a1:'لا. كون القناة في برنامج شركاء يوتيوب ليس بيانات عامة. نفحص الشروط والفيديو نفسه، ونريك كم تبعد القناة عن الشروط المعلنة.',
-  q2:'هل هذه الدرجة درجة يوتيوب؟', a2:'لا. هذه درجة قائمة الفحص لدينا: مدى مطابقة الفيديو للإرشادات المعلنة. إنها ورقة عمل، لا حكم.',
-  q3:'إذا كانت النتيجة خضراء، هل سيربح الفيديو؟', a3:'لا. تعني أن الفحوصات العامة نجحت. يوتيوب ما زال يراجع القناة كلها، وملاءمة الإعلانات تعتمد على السياق الذي لا يقرأه فحص الكلمات.',
+  q1:'هل يخبرني هذا هل قناتي تربح؟', a1:"لأ. المعاينة ما بتحكمش على الربح أو أهلية برنامج الشركاء.",
+  q2:"هل فحص اللينك بيطلع درجة؟", a2:"لأ. بنقول بس ملاحظات الفحوصات اللي قدرنا نعملها على العنوان.",
+  q3:"لو المعاينة ما فتحتش؟", a3:"جرّب لينك يوتيوب عام تاني يسمح بالعرض خارج يوتيوب، أو افحص ملف فيديو على جهازك.",
   q4:'ما الشروط الحالية؟', a4:'١٠٠٠ مشترك مع ٤٠٠٠ ساعة مشاهدة عامة في آخر ١٢ شهر، أو ١٠٠٠ مشترك مع ١٠ مليون مشاهدة شورت في آخر ٩٠ يوم. وفي بعض البلدان شريحة أقل للتمويل من الجمهور فقط، لا للإعلانات: ٥٠٠ مشترك مع ٣ نشرات عامة في ٩٠ يوم، و٣٠٠٠ ساعة مشاهدة أو ٣ مليون مشاهدة شورت. القواعد متحقق منها ديسمبر ٢٠٢٦ — راجع دائمًا صفحات مساعدة يوتيوب الرسمية، وروابطها في أسفل الصفحة.',
-  q5:'هل تحفظون الرابط الذي ألصقه؟', a5:'لا يُرسل إلينا شيء. BeeScan مجموعة ملفات ثابتة، والفحص يجري داخل متصفحك، وهو يسأل واجهة يوتيوب العامة عن بيانات الفيديو والقناة مباشرة. وتبقى النتيجة في متصفحك ست ساعات حتى لا يستهلك التكرار حصة الواجهة، والملفات التي تسقطها لا تترك جهازك أصلًا. ولا نحتفظ بحسابات ولا بملفات ولا بسجل لما تفحصه.',
+  q5:'هل تحفظون الرابط الذي ألصقه؟', a5:"متصفحك بيطلب المعاينة من يوتيوب بمعرّف الفيديو. الملف اللي بتختاره بيتقري على جهازك ومش بيترفع.",
   footTag:'فحص مجاني لجاهزية فيديوهات يوتيوب. عربي وإنجليزي.',
   footPrivacy:'الخصوصية', footGuides:'الأدلّة', footAbout:'عن الموقع', footYpp:'شروط برنامج الشركاء', footAfg:'إرشادات المحتوى المناسب للمعلنين',
   footFine:'غير تابع ليوتيوب أو Google ولا معتمد منهما. القواعد متحقق منها ديسمبر ٢٠٢٦.',
@@ -195,7 +195,8 @@ function applyLang(lang) {
   $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   const ib = $('#installBtn'); if (ib) ib.textContent = t('installApp');
   $('#url').placeholder = lang === 'ar' ? 'الصق رابط يوتيوب' : 'Paste a YouTube link';
-  if (STATE.data) { render(STATE.data); if (typeof wireShare === 'function') wireShare(STATE.data); }
+  if (STATE.preview) renderPreview(STATE.preview);
+  else if (STATE.data) { render(STATE.data); if (typeof wireShare === 'function') wireShare(STATE.data); }
   else if (STATE.error) showError(STATE.error);
 }
 
@@ -203,45 +204,56 @@ function applyLang(lang) {
 const STATE = { data: null, error: null, busy: false };
 
 /* ---------- analyze ---------- */
-async function analyze(raw, opts) {
-  const q = (raw || '').trim();
-  if (!q) return;
-  STATE.busy = true; STATE.data = null; STATE.error = null;
+function previewId(raw) {
+  const q = raw.trim();
+  if (/^[A-Za-z0-9_-]{11}$/.test(q)) return q;
+  try {
+    const u = new URL(q), parts = u.pathname.split('/').filter(Boolean);
+    if (u.protocol !== 'https:' || u.username || u.password || u.port) return '';
+    const id = u.hostname === 'youtu.be' && parts.length === 1 ? parts[0]
+      : /^(www\.|m\.)?youtube\.com$/.test(u.hostname)
+        ? u.pathname === '/watch' ? u.searchParams.get('v') : parts.length === 2 && /^(shorts|embed|live)$/.test(parts[0]) ? parts[1] : '' : '';
+    return /^[A-Za-z0-9_-]{11}$/.test(id || '') ? id : '';
+  } catch (_) { return ''; }
+}
+let generation = 0;
+function renderPreview(p) {
+  const ar = LANG === 'ar', len = Array.from(p.title).length;
+  const tags = p.title.match(/#[\p{L}\p{N}\p{M}_]+/gu) || [];
+  const fixes = [];
+  if (len > 70) fixes.push(ar ? 'العنوان طويل وممكن يتقص على بعض الشاشات. قدّم فكرة الفيديو في أول العنوان وشيل التكرار.' : 'The title may be cut off on some screens. Put the topic first and remove repeated words.');
+  if (len < 18) fixes.push(ar ? 'العنوان قصير. لو الفكرة مش واضحة، ضيف تفصيلة عن اللي المشاهد هيشوفه.' : 'The title is short. If the topic is unclear, add a specific detail about what viewers will see.');
+  if (tags.length > 3) fixes.push(ar ? 'هاشتاجات كتير في العنوان. سيب الأقرب للموضوع وسيب مساحة لفكرة الفيديو.' : 'There are many hashtags in the title. Keep the most relevant ones and make room for the topic.');
+  const pic = p.thumb ? '<img class="preview-thumb" src="' + esc(p.thumb) + '" alt="' + (ar ? 'الصورة المصغرة' : 'YouTube thumbnail') + '" referrerpolicy="no-referrer">' : '';
+  $('#result').innerHTML = '<div class="localcard link-preview"><p class="localtag">' + (ar ? 'معاينة يوتيوب من غير كوتة' : 'YouTube preview · no Data API quota') + '</p><h2>' + esc(p.title) + '</h2><p>' + esc(p.author) + '</p>' + pic + '<p>' + (ar ? 'طول العنوان: ' : 'Title length: ') + len + (ar ? ' حرف. الهاشتاجات في العنوان: ' : ' characters. Hashtags in the title: ') + tags.length + '.</p><h3>' + (ar ? 'ملاحظات وإصلاحات' : 'Notes and fixes') + '</h3>' + (fixes.length ? '<ul>' + fixes.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '<p>' + (ar ? 'مفيش مشكلة ظاهرة في طول العنوان أو عدد الهاشتاجات.' : 'No issue in the title length or hashtag count.') + '</p>') + '<p>' + (ar ? 'دي معاينة فقط. ما فحصناش محتوى الفيديو أو الصوت أو الوصف أو أرقام التفاعل، ومفيش درجة من المعاينة. لفحص الملف اختار MP4 من جهازك.' : 'Preview only. It does not inspect the video, audio, description or engagement, and does not give a score. Select an MP4 for file checks.') + '</p><p><a href="https://www.youtube.com/watch?v=' + esc(p.id) + '" target="_blank" rel="noopener noreferrer">' + (ar ? 'افتحه على يوتيوب' : 'Open on YouTube') + '</a></p></div>';
+}
+async function analyze(raw) {
+  const id = previewId(String(raw || '')), seq = ++generation;
+  STATE.data = null; STATE.preview = null; STATE.error = null;
+  if (!id) { $('#submitBtn').disabled = false; STATE.error = 'bad_url'; showError('bad_url'); return; }
   $('#submitBtn').disabled = true;
   $('#result').innerHTML = '<div class="loading"><span class="spinner"></span><span>' + esc(t('loading')) + '</span></div>';
   $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' });
   try {
-    const core = window.BeeScanCore;
-    const id = core ? core.extractId(q) : '';
-    let j;
-    if (core && KEY && id) {
-      const hit = cacheGet(id);
-      if (hit) { j = Object.assign({}, hit, { cached: true }); }
-      else {
-        j = await core.analyzeWithKey(KEY, id);
-        if (j.ok) cacheSet(id, j);
-      }
-    } else {
-      /* no core script or no key: say so instead of sending the link anywhere */
-      j = { ok: false, error: id ? 'server' : 'bad_url' };
-    }
-    if (!j.ok) { STATE.error = j.error || 'server'; showError(STATE.error); }
-    else {
-      STATE.data = j; render(j); wireShare(j, !!(opts && opts.share));
-      track(opts && opts.share ? 'share_open' : 'analyze_link', {
-        lang: LANG,
-        score: (j.score && j.score.total) || 0,
-        from_cache: !!j.cached
-      });
-    }
-  } catch (e) {
-    STATE.error = 'net'; showError('net');
-  } finally {
-    STATE.busy = false; $('#submitBtn').disabled = false;
-  }
+    const u = 'https://www.youtube.com/watch?v=' + id;
+    const r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(u), { credentials:'omit', signal:AbortSignal.timeout(8000) });
+    if (!r.ok) throw Error('unavailable');
+    const d = await r.json();
+    if (typeof d.title !== 'string' || !d.title.trim()) throw Error('empty');
+    if (seq !== generation) return;
+    const thumb = typeof d.thumbnail_url === 'string' && d.thumbnail_url.startsWith('https://i.ytimg.com/vi/' + id + '/') ? d.thumbnail_url : '';
+    STATE.preview = {id, title:d.title.trim(), author:typeof d.author_name === 'string' ? d.author_name : '', thumb};
+    renderPreview(STATE.preview);
+  } catch (_) {
+    if (seq === generation) { STATE.error = 'preview_unavailable'; showError(STATE.error); }
+  } finally { if (seq === generation) $('#submitBtn').disabled = false; }
 }
 
 function showError(code) {
+  if (code === 'preview_unavailable') {
+    $('#result').innerHTML = LANG === 'ar' ? '<div class="err"><h3>معاينة لينك يوتيوب مش متاحة</h3><p>جرّب رابط فيديو عام تاني يسمح بالعرض خارج يوتيوب، أو اختار ملف MP4 من جهازك. المعاينة وفحص الملفات مش بيستخدموا حصة بيانات يوتيوب.</p></div>' : '<div class="err"><h3>YouTube preview is unavailable</h3><p>Try another public, embeddable video or select an MP4. Neither check uses YouTube Data API quota.</p></div>';
+    return;
+  }
   const key = code === 'bad_url' ? 'errBad' : code === 'not_found' ? 'errNotFound' : code === 'daily_limit' ? 'errLimit' : code === 'net' ? 'errNet' : 'errServer';
   $('#result').innerHTML = '<div class="err"><h3>' + esc(t('errTitle')) + '</h3><p>' + esc(t(key)) + '</p></div>';
 }
@@ -410,10 +422,12 @@ function render(d) {
 /* ---------- local file ---------- */
 async function runFile(file) {
   if (!window.BeeScanLocal) return;
+  const seq = ++generation; STATE.preview = null; STATE.error = null; $('#submitBtn').disabled = false;
   $('#result').innerHTML = '<div class="loading"><span class="spinner"></span><span>' + esc(t('loading')) + '</span></div>';
   $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' });
   const o = await window.BeeScanLocal.analyzeFile(file);
-  if (!o || !o.ok) {
+  if (seq !== generation) return;
+  if (!o || !o.ok || (o.kind === 'video' && !o.media.width)) {
     $('#result').innerHTML = '<div class="err"><h3>' + esc(t('errTitle')) + '</h3><p>' + esc((window.BeeScanLocal.COPY[LANG] || {}).err || '') + '</p></div>';
     return;
   }

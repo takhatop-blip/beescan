@@ -1,5 +1,5 @@
 /* BeeScan service worker: fresh code first, cache only as an offline fallback. */
-const CACHE = 'beescan-v5';
+const CACHE = 'beescan-v6';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'checks.js', 'fonts.css', 'manifest.webmanifest', 'privacy.html', 'icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
