@@ -5,6 +5,7 @@
   var key = s && s.getAttribute("data-key");
   var doneSel = (s && s.getAttribute("data-done")) || "";
   var onSel = (s && s.getAttribute("data-on")) || "";
+  var failTxt = (s && s.getAttribute("data-fail")) || "";
   var minLen = parseInt((s && s.getAttribute("data-min")) || "40", 10);
   function hit(k) {
     try {
@@ -23,6 +24,7 @@
     var el = document.querySelector(doneSel);
     if (!el) return;
     var txt = (el.innerText || el.textContent || "").trim();
+    if (failTxt && txt.indexOf(failTxt) !== -1) return; /* نتيجة فاشلة مش استخدام */
     if (txt.length >= minLen) {
       fired = true;
       hit(key + "-done");
@@ -41,7 +43,7 @@
         btn.addEventListener("click", function () {
           setTimeout(function () {
             var now = (el.innerText || el.textContent || "").trim();
-            if (!fired && now !== initial) {
+            if (!fired && now !== initial && !(failTxt && now.indexOf(failTxt) !== -1)) {
               fired = true;
               hit(key + "-complete");
             }
