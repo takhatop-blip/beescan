@@ -1,7 +1,7 @@
 /* BeeScan front end — bilingual, static. The check runs in the browser against the public
    YouTube Data API: no request of ours carries the link, and there is no analysis endpoint. */
 const KEY = window.BEESCAN_KEY || '';
-const TTL = 6 * 3600 * 1000;
+const TTL = 24 * 3600 * 1000;
 /* Bump CACHE_V whenever a verdict code or its copy changes: a cached result carries the codes
    the old build produced, so without this two videos with the same tag count can show opposite
    verdicts on the same row. */
