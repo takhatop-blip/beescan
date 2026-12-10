@@ -183,6 +183,61 @@
       return { status: 'refuse', reason: 'المجموع مش مطابق للتركة في المسألة دي (حجب مركّب) — الحالة دي محتاجة مراجعة مختص.' };
     }
 
+
+    // ===== الورثة المحجوبين =====
+    var reasons = {
+      grandfather: function () { return H.father > 0 ? 'محجوب بالأب (م25)' : null; },
+      grandmothers: function () { return H.mother > 0 ? 'محجوبة بالأم (م25)' : null; },
+      grandsons: function () { return H.sons > 0 ? 'محجوب بالابن (م27)' : null; },
+      granddaughters: function () { return H.sons > 0 ? 'محجوبة بالابن (م27)' : null; },
+      maternalSiblings: function () {
+        if (H.father > 0 || H.grandfather > 0) return 'محجوب بالأب أو الجد (م26)';
+        if (hasDesc) return 'محجوب بالفرع الوارث (م26)';
+        return null;
+      },
+      fullBrothers: function () {
+        if (H.father > 0) return 'محجوب بالأب (م28)';
+        if (H.sons > 0 || H.grandsons > 0) return 'محجوب بالابن (م28)';
+        return null;
+      },
+      fullSisters: function () {
+        if (H.father > 0) return 'محجوبة بالأب (م28)';
+        if (H.sons > 0 || H.grandsons > 0) return 'محجوبة بالابن (م28)';
+        return null;
+      },
+      paternalBrothers: function () {
+        if (H.father > 0) return 'محجوب بالأب (م29)';
+        if (H.sons > 0 || H.grandsons > 0) return 'محجوب بالابن (م29)';
+        if (H.fullBrothers > 0) return 'محجوب بالأخ الشقيق (م29)';
+        return null;
+      },
+      paternalSisters: function () {
+        if (H.father > 0) return 'محجوبة بالأب (م29)';
+        if (H.sons > 0 || H.grandsons > 0) return 'محجوبة بالابن (م29)';
+        if (H.fullBrothers > 0) return 'محجوبة بالأخ الشقيق (م29)';
+        if (H.fullSisters >= 2) return 'محجوبة بالشقيقتين (م29)';
+        return null;
+      },
+      unclesFull: function () {
+        if (H.sons > 0 || H.grandsons > 0 || H.father > 0 || H.grandfather > 0 || H.fullBrothers > 0 || H.paternalBrothers > 0)
+          return 'محجوب بالأقرب درجة (م17، م18)';
+        return null;
+      },
+      unclesPaternal: function () {
+        if (H.sons > 0 || H.grandsons > 0 || H.father > 0 || H.grandfather > 0 || H.fullBrothers > 0 || H.paternalBrothers > 0 || H.unclesFull > 0)
+          return 'محجوب بالأقرب درجة (م17، م18)';
+        return null;
+      }
+    };
+    var blocked = [];
+    KEYS.forEach(function (k) {
+      if (H[k] > 0 && !out.some(function (o) { return o.key === k; })) {
+        var fn = reasons[k];
+        var why = fn ? fn() : null;
+        blocked.push({ key: k, label: LABELS[k], count: H[k], reason: why || 'مش من أصحاب الفروض ولا من العصبة في الحالة دي' });
+      }
+    });
+
     out = out.filter(function (o) { return cmp(o.groupShare, Z) > 0; });
     out.forEach(function (o) {
       o.total = o.groupShare;
@@ -195,6 +250,7 @@
       awl: awl,
       radd: radd,
       awlNote: awl ? 'المسألة عالت — الأنصباء قُلّت بنسبة فروضها (م15).' : '',
+      blocked: blocked,
       disclaimer: 'نتيجة استرشادية — راجع دار الإفتاء أو محامي قبل التوزيع.'
     };
   }

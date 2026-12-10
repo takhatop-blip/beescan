@@ -196,6 +196,14 @@
         '</tr>';
     });
     html += '</tbody></table>';
+    if (r.blocked && r.blocked.length) {
+      html += '<h3 style="font-size:.98rem;margin:18px 0 8px">ورثة محجوبين</h3>' +
+        '<table><thead><tr><th>الوارث</th><th>العدد</th><th>سبب الحجب</th></tr></thead><tbody>';
+      r.blocked.forEach(function(b){
+        html += '<tr><td>' + b.label + '</td><td class="num">' + b.count + '</td><td>' + b.reason + '</td></tr>';
+      });
+      html += '</tbody></table><div class="src">المحجوب مالوش نصيب في التركة، والحجب مش معناه إنه مش وارث — هو وارث بس موجود وارث أقرب منه (م23).</div>';
+    }
     if (r.awl) html += '<div class="note">' + r.awlNote + '</div>';
     if (r.radd) html += '<div class="note">اتطبّق الرد (م30): الباقي اتوزّع على غير الزوجين بنسبة فروضهم.</div>';
     body.innerHTML = html;
