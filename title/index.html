@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقيّم عنوان يوتيوب — قيّم عنوانك قبل النشر | BeeScan</title>
+<meta name="description" content="الصق عنوان فيديو يوتيوب واعرف تقييمه من 100: الطول، أول 20 حرف، الأرقام، الكلمات الميتة، وعلامات الترقيم. كل قاعدة بسببها مكتوب. مجاني ومن غير تسجيل.">
+<link rel="canonical" href="https://takhatop-blip.github.io/beescan/title/">
+<meta name="theme-color" content="#08090B">
+<meta property="og:title" content="مقيّم عنوان يوتيوب — قيّم عنوانك قبل النشر">
+<meta property="og:description" content="تقييم من 100 لقواعد قابلة للقياس، وكل قاعدة بسببها مكتوب على الشاشة. مجاني، من غير تسجيل، ومن غير ما نطلب إيميلك.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://takhatop-blip.github.io/beescan/title/">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../icons/icon-192.png" sizes="192x192" type="image/png">
+<style>
+  :root{--ink:#14161a;--ink-2:#3b4148;--muted:#6b7280;--line:#e5e7eb;--gold:#b8860b;--gold-soft:#fbf3dd;--bg:#faf9f6;--card:#fff;--warn:#8a5a00;--warn-bg:#fff7e6;--stop:#8b1f1f;--stop-bg:#fdf0ef;--okc:#1f6b3a;--okbg:#f0f8f2}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;line-height:1.7}
+  header{background:var(--ink);color:#fff;padding:26px 18px 22px}
+  .wrap{max-width:860px;margin:0 auto}
+  header h1{margin:0 0 6px;font-size:1.5rem}
+  header p{margin:0;color:#c9cdd4;font-size:.92rem}
+  .badge{display:inline-block;margin-top:10px;background:rgba(184,134,11,.16);color:#f0c75e;border:1px solid rgba(240,199,94,.35);border-radius:999px;padding:3px 10px;font-size:.78rem}
+  main{padding:22px 18px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+  h2{font-size:1.05rem;margin:0 0 12px}
+  textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:inherit;font-size:1rem;resize:vertical;background:#fff;color:var(--ink)}
+  textarea:focus{outline:2px solid var(--gold-soft);border-color:var(--gold)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  button{background:var(--gold);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-family:inherit;font-size:.98rem;cursor:pointer;font-weight:600}
+  button:disabled{background:#c9c2ae;cursor:not-allowed}
+  .counter{font-size:.86rem;color:var(--muted)}
+  .score-box{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .score{font-size:2.4rem;font-weight:700;line-height:1}
+  .s-ok{color:var(--okc)} .s-warn{color:var(--warn)} .s-fail{color:var(--stop)}
+  .verdict{font-size:.95rem}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+  th{background:var(--gold-soft);font-weight:600;font-size:.85rem}
+  .pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.78rem;white-space:nowrap}
+  .p-ok{background:var(--okbg);color:var(--okc);border:1px solid #cfe6d6}
+  .p-warn{background:var(--warn-bg);color:var(--warn);border:1px solid #f0d9a8}
+  .p-fail{background:var(--stop-bg);color:var(--stop);border:1px solid #f0c4c0}
+  .why{color:var(--ink-2);font-size:.88rem}
+  .fix{color:var(--gold);font-size:.88rem;margin-top:2px}
+  .disclaimer{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px;color:var(--muted);font-size:.85rem}
+  .cta{background:var(--gold-soft);border:1px solid #efe2c0;border-radius:12px;padding:14px 16px;font-size:.93rem;color:var(--ink-2)}
+  .cta a{color:var(--gold);font-weight:600}
+  .hidden{display:none}
+  a{color:var(--gold)}
+  .src{font-size:.82rem;color:var(--muted);margin-top:6px}
+  footer{color:var(--muted);font-size:.83rem;padding:0 18px 40px}
+  .tests{margin-top:10px;font-size:.85rem}
+  .tests .ok{color:var(--okc)} .tests .bad{color:var(--stop)}
+  @media (max-width:520px){ header h1{font-size:1.2rem} .score{font-size:2rem} th,td{padding:8px 6px;font-size:.88rem} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>مقيّم عنوان يوتيوب</h1>
+    <p>الصق عنوان الفيديو، واعرف تقييمه من 100 وإيه اللي ناقص فيه بالظبط. كل قاعدة بسببها مكتوب — مش رقم من غير تفسير.</p>
+    <span class="badge" id="testBadge">جاري تشغيل الاختبارات…</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>العنوان</h2>
+    <textarea id="title" placeholder="مثال: ليه النملة بتشيل أضعاف وزنها؟ قانون المقياس ببساطة" aria-label="عنوان الفيديو"></textarea>
+    <div class="row">
+      <button id="go">قيّم العنوان</button>
+      <span class="counter" id="counter"></span>
+    </div>
+    <div class="disclaimer">التقييم بيتم في متصفحك، والعنوان مش بيتبعت لأي سيرفر ومش بيتخزن عندنا. العداد اليومي بيتخزن في متصفحك إنت.</div>
+  </section>
+
+  <section class="card hidden" id="resultCard">
+    <h2>التقييم</h2>
+    <div class="score-box">
+      <div class="score" id="score">—</div>
+      <div>
+        <div class="verdict" id="verdict"></div>
+        <div class="counter" id="summary"></div>
+      </div>
+    </div>
+    <div id="resultBody"></div>
+  </section>
+
+  <section class="card cta">
+    <strong>التقييم ده مجاني من Bee Magic AI.</strong>
+    لو عايز تعرف إزاي تكتب عنوان بيجيب مشاهدات، فيه مقالات وفيديوهات مجانية:
+    <a href="https://beemagicai.blogspot.com/" target="_blank" rel="noopener">مدونة Bee Magic AI</a> ·
+    <a href="https://www.youtube.com/@beemagicai" target="_blank" rel="noopener">القناة على يوتيوب</a> ·
+    <a href="https://takhatop-blip.github.io/beemagicai/" target="_blank" rel="noopener">كل الفيديوهات</a>
+  </section>
+
+  <section class="card">
+    <h2>القواعد ومعاييرها</h2>
+    <table>
+      <thead><tr><th>القاعدة</th><th>المعيار</th><th>السبب</th></tr></thead>
+      <tbody>
+        <tr><td>الطول</td><td>30 إلى 60 حرف</td><td>يوتيوب بيقطع العنوان الطويل في نتائج البحث وفي الموبايل، فآخر الكلام مش بيبان. المعيار ده عملي مش قاعدة رسمية من يوتيوب.</td></tr>
+        <tr><td>أول 20 حرف</td><td>فيهم كلمة معنى</td><td>أول جزء هو اللي الناس بتقراه قبل ما تقرر، خصوصًا على الموبايل.</td></tr>
+        <tr><td>رقم في العنوان</td><td>رقم أو عدد</td><td>الرقم بيحوّل الوعد من عام لمحدد: «٣ خطوات» أقوى من «خطوات».</td></tr>
+        <tr><td>كلمات ميتة</td><td>ولا كلمة</td><td>«رائع، مذهل، أفضل» مش بتضيف معلومة، وبتخلي العنوان شبه ألف عنوان تاني.</td></tr>
+        <tr><td>علامات الترقيم</td><td>علامة واحدة بالكتير</td><td>«!!» و«؟؟» علامة clickbait، ويوتيوب بيقلل ظهور العناوين اللي بتستخدمها.</td></tr>
+        <tr><td>تطويل الحروف</td><td>مفيش</td><td>«جداااا» و«ـــ» صعبين يتقروا وبيبانوا سبام.</td></tr>
+        <tr><td>تكرار كلمة</td><td>مفيش</td><td>التكرار بياخد مساحة من غير فايدة.</td></tr>
+        <tr><td>خلط عربي وإنجليزي</td><td>أقل من 40% إنجليزي</td><td>الجمهور العربي بيدوّر بالعربي؛ المصطلح الإنجليزي أفضل بين قوسين.</td></tr>
+        <tr><td>أول كلمة</td><td>مش كلمة وصل</td><td>«في، عن، من» في البداية بتضيّع أهم مساحة في العنوان.</td></tr>
+      </tbody>
+    </table>
+    <div class="src">المعايير اللي مش من يوتيوب مكتوب عليها كده صريح — دي حدود عملية بنقيس بيها، مش قواعد رسمية من يوتيوب.</div>
+  </section>
+
+  <section class="card">
+    <h2>أدوات تانية من نفس العائلة</h2>
+    <p style="margin:0;font-size:.95rem">
+      <a href="../thumb/">فاحص الثامبنيل</a> ·
+      <a href="../inheritance/">حاسبة الميراث</a> ·
+      <a href="../pension/">حاسبة المعاش</a> ·
+      <a href="../tools/">كل الأدوات</a>
+    </p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="tests" id="testList"></div>
+</footer>
+
+<script src="score.js"></script>
+<script>
+(function () {
+  var T = window.TitleScore;
+  var DAILY = 20;
+
+  // ===== اختبارات على منطق التقييم (مش على عنوان حقيقي) =====
+  var CASES = [
+    { id: 1, t: 'ليه النملة بتشيل أضعاف وزنها؟ قانون المقياس ببساطة', expect: 'ok', why: 'عنوان سؤال، 50 حرف، مفيش كلمات ميتة' },
+    { id: 2, t: 'أفضل 5 حيل ذكاء اصطناعي مذهلة!!', expect: 'warn', why: 'كلمتين ميتتين وعلامات تعجب' },
+    { id: 3, t: 'رائع مذهل خطير جداااااااا', expect: 'fail', why: 'كلمات ميتة وتكرار حروف' },
+    { id: 4, t: 'في الحقيقة الموضوع ده مهم جدًا وهيفيدك كتير في شغلك اليومي على طول', expect: 'warn', why: '66 حرف + كلمة وصل + مفيش رقم' },
+    { id: 5, t: '3 أخطاء بتبوّظ الوصف', expect: 'ok', why: 'رقم ووعد واضح وقصير' },
+    { id: 6, t: 'ازاي تعمل صورة بالذكاء الاصطناعي مجانا في ٤ خطوات من غير برامج', expect: 'ok', why: '62 حرف بس فيها رقم وسؤال وبداية قوية' },
+    { id: 7, t: 'AI tools for youtube growth', expect: 'warn', why: 'إنجليزي بالكامل لجمهور عربي' },
+    { id: 8, t: 'ميراث البنت مع الابن: القسمة والسبب في 3 حالات', expect: 'ok', why: 'موضوع بحث + رقم + طول مناسب' }
+  ];
+
+  function runTests() {
+    return CASES.map(function (c) {
+      var r = T.analyze(c.t);
+      return { id: c.id, why: c.why, pass: r.verdict === c.expect, got: r.verdict, expect: c.expect };
+    });
+  }
+
+  var results = runTests();
+  var passed = results.filter(function (r) { return r.pass; }).length;
+  var badge = document.getElementById('testBadge');
+  badge.textContent = 'الاختبارات: ' + passed + '/' + results.length;
+  badge.style.color = passed === results.length ? '#8ce0a8' : '#ffb4b4';
+  document.getElementById('testList').innerHTML = results.map(function (r) {
+    return '<div class="' + (r.pass ? 'ok' : 'bad') + '">' +
+      (r.pass ? '✓' : '✗') + ' اختبار ' + r.id + ' — ' + r.why +
+      (r.pass ? '' : ' (متوقع ' + r.expect + '، طلع ' + r.got + ')') + '</div>';
+  }).join('');
+
+  // ===== العداد اليومي (في متصفح المستخدم) =====
+  function todayKey() {
+    var d = new Date();
+    return 'bs_title_' + d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+  function used() {
+    try { return parseInt(localStorage.getItem(todayKey()) || '0', 10) || 0; } catch (e) { return 0; }
+  }
+  function bump() {
+    try { localStorage.setItem(todayKey(), String(used() + 1)); } catch (e) {}
+  }
+  function renderCounter() {
+    var u = used();
+    var left = Math.max(0, DAILY - u);
+    document.getElementById('counter').textContent = 'استخدمت ' + u + ' من ' + DAILY + ' النهاردة — فاضل ' + left + '.';
+    document.getElementById('go').disabled = left === 0;
+    if (left === 0) {
+      document.getElementById('counter').textContent = 'خلصت الـ' + DAILY + ' تقييم بتوع النهاردة. العداد بيترجع بكرة.';
+    }
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+
+  function render(r) {
+    var card = document.getElementById('resultCard');
+    card.classList.remove('hidden');
+    var sc = document.getElementById('score');
+    sc.textContent = r.score;
+    sc.className = 'score s-' + r.verdict;
+    document.getElementById('verdict').textContent =
+      r.verdict === 'ok' ? 'العنوان جاهز — القواعد المهمة كلها عدّت.' :
+      r.verdict === 'warn' ? 'العنوان شغال بس فيه حاجات تتحسّن.' :
+      'العنوان محتاج تعديل قبل النشر.';
+    document.getElementById('summary').textContent = r.length + ' حرف · ' + r.fails + ' مشكلة · ' + r.warns + ' ملاحظة';
+
+    var rows = r.rules.map(function (x) {
+      var cls = x.status === 'ok' ? 'p-ok' : x.status === 'warn' ? 'p-warn' : 'p-fail';
+      var label = x.status === 'ok' ? 'تمام' : x.status === 'warn' ? 'يتحسّن' : 'مشكلة';
+      return '<tr><td><strong>' + esc(x.label) + '</strong></td>' +
+        '<td><span class="pill ' + cls + '">' + label + '</span></td>' +
+        '<td class="why">' + esc(x.detail) + (x.fix ? '<div class="fix">إيه تعمله: ' + esc(x.fix) + '</div>' : '') + '</td></tr>';
+    }).join('');
+
+    document.getElementById('resultBody').innerHTML =
+      '<table><thead><tr><th>القاعدة</th><th>النتيجة</th><th>السبب</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  document.getElementById('go').addEventListener('click', function () {
+    var v = document.getElementById('title').value;
+    if (!v.trim()) { document.getElementById('title').focus(); return; }
+    if (used() >= DAILY) { renderCounter(); return; }
+    var r = T.analyze(v);
+    render(r);
+    bump();
+    renderCounter();
+  });
+
+  renderCounter();
+})();
+</script>
+</body>
+</html>
