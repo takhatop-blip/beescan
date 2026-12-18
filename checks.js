@@ -30,7 +30,8 @@ en:{
  ch_desc:['Channel description is thin','The channel description is read by viewers and by search.','Write 2–3 sentences on what the channel is about and who it is for.','Channel description is filled in'],
  ch_keywords:['No channel keywords','Channel keywords help YouTube place the channel in a topic.','Add 5–10 keywords in Studio → Settings → Channel → Basic info.','Channel keywords set'],
  ch_views:['Recent views are low','Recent videos are getting few views, which is what a reviewer sees first.','Look at titles and thumbnails before uploading more.','Recent views look healthy'],
- policy_clean:['No flagged terms','No advertiser-unfriendly terms found in the title, description or tags.','Context is still judged by YouTube, not by a keyword scan.']
+ policy_clean:['No flagged terms in the text','A keyword scan of the title, description and tags found none of the fourteen flagged topics. That is a limited signal, not a clearance: it cannot read context, tone, audio, visuals or the rest of the channel.','Treat this as a spell-check, not an approval. YouTube decides ad suitability; keep the video itself clean rather than the wording only.'],
+ policy_scan_limit:['This is a keyword scan, not an ad review','No tool can tell you from public data whether ads will run on a video. Ad suitability depends on the whole video, its audio, its visuals, its context and the channel.','Do not read a green result here as permission to publish. It means nothing in the text was flagged; the video itself is still yours to review.']
 },
 ar:{
  title_len:['طول العنوان','يعرض يوتيوب نحو ٦٠–٧٠ حرفًا في البحث والموجزات، والباقي يُقطع.','اكتب ٤٠–٧٠ حرفًا: الموضوع أولًا، والنتيجة بعده.'],
@@ -62,7 +63,8 @@ ar:{
  ch_desc:['وصف القناة قصير','يقرأ المشاهد وصف القناة، ويقرأه البحث.','اكتب جملتين إلى ثلاث عن القناة ولمن هي.','وصف القناة مكتمل'],
  ch_keywords:['لا توجد كلمات مفتاحية للقناة','كلمات القناة تساعد يوتيوب على تحديد موضوعها.','أضف ٥–١٠ كلمات من Studio ← الإعدادات ← القناة ← البيانات الأساسية.','كلمات القناة محددة'],
  ch_views:['مشاهدات أحدث الفيديوهات قليلة','أحدث الفيديوهات تحصل على مشاهدات قليلة، وهذا أول ما يراه المراجع.','انظر في العناوين والصور المصغرة قبل رفع المزيد.','المشاهدات الحديثة جيدة'],
- policy_clean:['لا كلمات مقلقة','لم نجد كلمات مضرة للمعلنين في العنوان أو الوصف أو الكلمات المفتاحية.','السياق ما زال بيد يوتيوب، لا بيد فحص الكلمات.']
+ policy_clean:['مفيش كلمات مقلقة في النص','فحص كلمات للعنوان والوصف والوسوم مالقاش ولا واحد من الأربعتاشر موضوع المعلنين بيبعدوا عنها. دي إشارة محدودة، مش تصريح: الفحص ما بيقراش السياق ولا النبرة ولا الصوت ولا الصورة ولا باقي القناة.','اعتبرها تدقيق إملائي مش موافقة. يوتيوب هو اللي بيقرر ملاءمة الإعلانات؛ خلّي الفيديو نفسه نضيف، مش الكلام بس.'],
+ policy_scan_limit:['ده فحص كلمات، مش مراجعة إعلانات','مفيش أداة تقدر تقولك من البيانات العامة إذا كانت الإعلانات هتشتغل على الفيديو. ملاءمة الإعلانات بتعتمد على الفيديو كله وصوته وصورته وسياقه والقناة.','ما تقراش النتيجة الخضراء هنا كإذن بالنشر. معناها إن مفيش حاجة في النص اتلقطت؛ الفيديو نفسه لسه محتاج مراجعتك.']
 }};
 const POLICY_NAMES = {
  profanity:['Profanity','ألفاظ نابية'],

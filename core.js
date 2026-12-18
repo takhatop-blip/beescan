@@ -90,7 +90,9 @@
     var hits = scanPolicy(v.title + ' ' + v.desc + ' ' + v.tags.join(' '));
     var cats = [];
     hits.forEach(function (h) { if (cats.indexOf(h.cat) === -1) cats.push(h.cat); });
-    if (!cats.length) add('policy_clean', 'policy', 'pass');
+    if (!cats.length) add('policy_clean', 'policy', 'info');
+    /* a keyword scan cannot clear a video: keep this part below full marks on purpose */
+    add('policy_scan_limit', 'policy', 'info');
     cats.forEach(function (cat) {
       c.push({ c: 'policy_' + cat, g: 'policy', s: POLICY[cat].risk ? 'risk' : 'warn' });
     });

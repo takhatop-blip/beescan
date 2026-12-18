@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BeeScan — is your YouTube video ready to earn?</title>
-<meta name="description" content="Paste any YouTube video link — watch, Shorts, youtu.be, live, embed — and get a plain-language check of the title, description, tags, thumbnail, captions, channel and advertiser-friendly risk — with the exact fixes, in Arabic and English.">
+<title>BeeScan — check the public fields of any YouTube video</title>
+<meta name="description" content="Paste any YouTube video link — watch, Shorts, youtu.be, live, embed — and see what the public data says about the title, description, tags, channel and technical settings, with editing suggestions. A BeeScan rating of public fields, not a monetization verdict. Arabic and English.">
 <link rel="canonical" href="https://takhatop-blip.github.io/beescan/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -16,19 +16,19 @@
 
 <meta name="google-site-verification" content="5fgadoqzSdxyX4Ua-CVW8OmrMbp9peKOaL89mJtQTcM">
 <meta name="theme-color" content="#08090B">
-<meta property="og:title" content="BeeScan — is your video ready to earn?">
+<meta property="og:title" content="BeeScan — check the public fields of any YouTube video">
 <meta property="og:description" content="A free, bilingual readiness check for YouTube videos: metadata, advertiser-friendly risk, channel progress, and the fixes that matter.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://takhatop-blip.github.io/beescan/">
 <meta property="og:image" content="https://takhatop-blip.github.io/beescan/icons/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="BeeScan — a gold honeycomb mark on near-black, with the words: is your video ready to earn?">
+<meta property="og:image:alt" content="BeeScan — a gold honeycomb mark on near-black">
 <meta property="og:site_name" content="BeeScan">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ar_AR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BeeScan — is your video ready to earn?">
+<meta name="twitter:title" content="BeeScan — check the public fields of any YouTube video">
 <meta name="twitter:description" content="A free, bilingual readiness check for YouTube videos: metadata, advertiser-friendly risk, channel progress, and the fixes that matter.">
 <meta name="twitter:image" content="https://takhatop-blip.github.io/beescan/icons/og.png">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -36,7 +36,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts.css?v=20261209d">
-<link rel="stylesheet" href="app.css?v=20261218a">
+<link rel="stylesheet" href="app.css?v=20261218b">
 <script>
 /* A shared result carries the video id in ?v=. Keep it in memory, then clean the address bar
    before the analytics tag loads, so no request can carry it. The share button rebuilds the link. */
@@ -82,8 +82,8 @@ gtag('config', 'G-3931V269LB', { page_location: BS_PAGE, page_referrer: BS_REF }
 <main>
   <section class="hero">
     <p class="eyebrow" data-i18n="eyebrow">Free · Bilingual · No account needed</p>
-    <h1 data-i18n="h1">Is your video ready to earn?</h1>
-    <p class="lede" data-i18n="lede">Paste a YouTube link. We read what YouTube makes public about the video and its channel, check it against the monetization and advertiser-friendly rules, and tell you in plain words what to fix — title, description, tags, thumbnail, captions, channel progress.</p>
+    <h1 data-i18n="h1">What the public data says about your video</h1>
+    <p class="lede" data-i18n="lede">Paste any public YouTube link. BeeScan reads what YouTube makes public about the video and its channel and rates those public fields with editing suggestions. It is not YouTube\u2019s review, not a monetization decision, and it does not watch the video itself.</p>
 
     <form class="analyzer" id="form" autocomplete="off">
       <div class="field">
@@ -123,7 +123,7 @@ gtag('config', 'G-3931V269LB', { page_location: BS_PAGE, page_referrer: BS_REF }
       <div class="mini"><h3 data-i18n="c1t">Title and description</h3><p data-i18n="c1d">Length against what YouTube actually displays, keyword use, hashtag count, chapter timestamps, links, all-caps and clickbait wording.</p></div>
       <div class="mini"><h3 data-i18n="c2t">Tags and category</h3><p data-i18n="c2d">Tag count and the 500-character limit, duplicates, and whether a category and language are set.</p></div>
       <div class="mini"><h3 data-i18n="c3t">Thumbnail and captions</h3><p data-i18n="c3d">Whether a max-resolution thumbnail exists, and whether captions are published at all.</p></div>
-      <div class="mini"><h3 data-i18n="c4t">Advertiser-friendly risk</h3><p data-i18n="c4d">A keyword scan of the title, description and tags against the fourteen topics advertisers avoid — profanity, violence, adult content, drugs, firearms, gambling, medical claims, dishonest behaviour and more.</p></div>
+      <div class="mini"><h3 data-i18n="c4t">Keyword scan — a limited signal</h3><p data-i18n="c4d">A scan of the title, description and tags for the fourteen topics advertisers avoid. It cannot read context, tone, audio, visuals or the channel, so a clean result is not a clearance and never earns full marks here.</p></div>
       <div class="mini"><h3 data-i18n="c5t">Channel progress</h3><p data-i18n="c5d">Subscribers against the 1,000 threshold, uploads in the last 90 days, publishing pace, and how recent videos are doing on views.</p></div>
       <div class="mini"><h3 data-i18n="c6t">Technical basics</h3><p data-i18n="c6d">Duration and format (Shorts or long-form), HD or SD, embeddable, region blocks, and the made-for-kids setting.</p></div>
     </div>
@@ -179,11 +179,11 @@ gtag('config', 'G-3931V269LB', { page_location: BS_PAGE, page_referrer: BS_REF }
   <p class="foot-fine"><a href="mailto:beemagicai.official@gmail.com">beemagicai.official@gmail.com</a> · <span data-i18n="footFine">An independent tool. Not affiliated with YouTube or Google. Rules checked December 2026.</span></p>
 </footer>
 
-<script src="core.js?v=20261218a"></script>
+<script src="core.js?v=20261218b"></script>
 <script src="config.js?v=20261209d"></script>
-<script src="checks.js?v=20261218a"></script>
-<script src="local.js?v=20261218a"></script>
-<script src="app.js?v=20261218a"></script>
+<script src="checks.js?v=20261218b"></script>
+<script src="local.js?v=20261218b"></script>
+<script src="app.js?v=20261218b"></script>
 <script src="/beescan/track.js?v=3" data-key="beescan" data-done="#result" data-fail="Couldn" defer></script>
 </body>
 </html>
