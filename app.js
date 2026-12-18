@@ -420,7 +420,7 @@ function render(d) {
   let html = '<div class="verdict">' + gauge(sc.total) + '<div class="verdict-body">' +
     '<h2>' + esc(t(verdict[0])) + '</h2><p class="verdict-sub">' + esc(t(verdict[1])) + '</p>' +
     '<div class="badges">' +
-    (risks ? '<span class="badge risk">' + esc(t('badgeRisk', { n: risks })) + '</span>' : '<span class="badge ok">' + esc(t('badgeRisk0')) + '</span>') +
+    (risks ? '<span class="badge risk">' + esc(t('badgeRisk', { n: risks })) + '</span>' : '<span class="badge">' + esc(t('badgeRisk0')) + '</span>') +
     '<span class="badge">' + esc(t('badgeSubs', { n: fmtNum(ch.subs) })) + '</span>' +
     '<span class="badge">' + esc(t('notYouTube')) + '</span>' +
     '</div><div class="parts">' + parts.map((p) =>
